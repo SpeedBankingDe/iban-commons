@@ -23,6 +23,8 @@
 
 </div>
 
+<p style="height: 20px;">&nbsp;</p>
+
 `iban-commons` is a Java IBAN validation library and BIC validator for Java 8+, providing fast and reliable parsing, validation, and formatting of International Bank Account Numbers (IBAN) and Business Identifier Codes (BIC/SWIFT codes).
 Designed for high-performance enterprise applications, it covers 127 countries, is Android-compatible (API 24+, or 21+ with core library desugaring), and has zero compile or runtime dependencies outside the Java Standard Library.
 
