@@ -1,21 +1,25 @@
-# IBAN Commons
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/banner/banner-dark.svg">
+    <img src=".github/banner/banner.svg" width="560" alt="IBAN Commons">
+  </picture>
+</div>
 
-**Ultra-fast, allocation-free, zero-dependency IBAN & BIC toolkit for Java 8+**
+<p align="center">Ultra-fast, allocation-free, zero-dependency IBAN &amp; BIC toolkit for Java 8+</p>
 
 <div align="center">
   <a href="https://central.sonatype.com/artifact/de.speedbanking/iban-commons"><img src="https://img.shields.io/maven-central/v/de.speedbanking/iban-commons?label=Maven%20Central&style=flat-square" alt="Maven Central Version"></a>
-  <img src="https://img.shields.io/maven-central/last-update/de.speedbanking/iban-commons?label=Updated&style=flat-square&color=blue" alt="Maven Central Last Update">
   <a href="https://github.com/SpeedBankingDe/iban-commons/stargazers"><img src="https://img.shields.io/github/stars/SpeedBankingDe/iban-commons?logo=github&label=&logoColor=white&labelColor=555555&color=007ec6&style=flat-square" alt="GitHub Stars"></a>
+  <a href="https://javadoc.io/doc/de.speedbanking/iban-commons"><img src="https://javadoc.io/badge2/de.speedbanking/iban-commons/javadoc.svg?style=flat-square" alt="Javadoc"></a>
+  <a href="https://apidia.net/mvn/de.speedbanking/iban-commons"><img src="https://apidia.net/mvn/de.speedbanking/iban-commons/badge_flat_square.svg" alt="APIdia"></a>
   <br>
   <a href="https://sonarcloud.io/summary/overall?id=SpeedBankingDe_iban-commons"><img src="https://img.shields.io/sonar/coverage/SpeedBankingDe_iban-commons?server=https%3A%2F%2Fsonarcloud.io&label=coverage&style=flat-square" alt="Test Coverage"></a>
   <a href="https://github.com/SpeedBankingDe/iban-commons/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SpeedBankingDe/iban-commons/ci.yml?label=Build%20(Linux%2FWin%2C%20JDK%208%2F21%2F25)&style=flat-square" alt="GitHub Actions Workflow Status"></a>
-  <a href="https://javadoc.io/doc/de.speedbanking/iban-commons"><img src="https://javadoc.io/badge2/de.speedbanking/iban-commons/javadoc.svg?style=flat-square" alt="Javadoc"></a>
-  <a href="https://apidia.net/mvn/de.speedbanking/iban-commons"><img src="https://apidia.net/mvn/de.speedbanking/iban-commons/badge_flat_square.svg" alt="APIdia"></a>
 </div>
 
 <div align="center">
 
-**<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/rocket-dark.svg"><img src=".github/icons/rocket.svg" height="16" alt=""></picture> [Quick Start](#-quick-start)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/code-dark.svg"><img src=".github/icons/code.svg" height="16" alt=""></picture> [Examples](#-code-examples)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/chart-bar-dark.svg"><img src=".github/icons/chart-bar.svg" height="16" alt=""></picture> [Benchmarks](#-performance-benchmarks)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/history-dark.svg"><img src=".github/icons/history.svg" height="16" alt=""></picture> [Changelog](CHANGELOG.md)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/book-dark.svg"><img src=".github/icons/book.svg" height="16" alt=""></picture> [Javadoc](https://javadoc.io/doc/de.speedbanking/iban-commons/latest/)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/messages-dark.svg"><img src=".github/icons/messages.svg" height="16" alt=""></picture> [Discussions](https://github.com/SpeedBankingDe/iban-commons/discussions)**
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/rocket-dark.svg"><img src=".github/icons/rocket.svg" height="16" alt=""></picture> [Quick Start](#-quick-start)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/code-dark.svg"><img src=".github/icons/code.svg" height="16" alt=""></picture> [Examples](#-code-examples)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/chart-bar-dark.svg"><img src=".github/icons/chart-bar.svg" height="16" alt=""></picture> [Benchmarks](#-performance-benchmarks)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/history-dark.svg"><img src=".github/icons/history.svg" height="16" alt=""></picture> [Changelog](CHANGELOG.md)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/book-dark.svg"><img src=".github/icons/book.svg" height="16" alt=""></picture> [Javadoc](https://javadoc.io/doc/de.speedbanking/iban-commons/latest/)&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/messages-dark.svg"><img src=".github/icons/messages.svg" height="16" alt=""></picture> [Discussions](https://github.com/SpeedBankingDe/iban-commons/discussions)
 
 </div>
 
