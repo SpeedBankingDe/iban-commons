@@ -123,6 +123,15 @@ public final class Mod97 {
     public static final int  MAX_CHECK_DIGIT_VALUE = 98;
 
     /**
+     * Upper bound of the unreduced running total in {@link #accumulate(long, char)}.
+     * <p>
+     * Any total below it still fits into a {@code long} after appending a letter
+     * ({@code total * 100 + 35}), so the expensive modulo operation can be deferred
+     * until the total reaches this bound.
+     */
+    private static final long REDUCE_THRESHOLD = (Long.MAX_VALUE - 35) / 100;
+
+    /**
      * Private constructor - utility class, not instantiable.
      * @throws UnsupportedOperationException always
      */
@@ -142,18 +151,24 @@ public final class Mod97 {
      * Letters contribute two decimal places ({@code total * 100 + (c - 'A' + 10)}),
      * mapping {@code A=10 ... Z=35}.
      *
-     * @param total running remainder before this character
+     * <p>The total is only reduced modulo {@value #MODULUS} once it reaches
+     * {@link #REDUCE_THRESHOLD}, roughly every 16 digits instead of on every character.
+     * Callers must therefore reduce the final total themselves.
+     *
+     * @param total running total before this character, non-negative and below {@link #REDUCE_THRESHOLD}
      * @param c     the character to accumulate
-     * @return updated remainder in {@code [0, 96]}, or {@link #INVALID_REMAINDER}
+     * @return updated total in {@code [0, REDUCE_THRESHOLD)}, or {@link #INVALID_REMAINDER}
      */
-    private static int accumulate(int total, char c) {
+    private static long accumulate(long total, char c) {
+        long next;
         if (c >= '0' && c <= '9') {
-            return (total * 10 + (c - '0')) % MODULUS;
+            next = total * 10 + (c - '0');
         } else if (c >= 'A' && c <= 'Z') {
-            return (total * 100 + (c - 'A' + 10)) % MODULUS;
+            next = total * 100 + (c - 'A' + 10);
         } else {
             return INVALID_REMAINDER;
         }
+        return next < REDUCE_THRESHOLD ? next : next % MODULUS;
     }
 
     /**
@@ -228,7 +243,7 @@ public final class Mod97 {
             return INVALID_REMAINDER;
         }
 
-        int total = 0;
+        long total = 0;
 
         // 1. BBAN (index 4..end)
         for (int i = HEADER_LENGTH; i < len; i++) {
@@ -246,7 +261,7 @@ public final class Mod97 {
             }
         }
 
-        return total;
+        return (int) (total % MODULUS);
     }
 
     /**
@@ -299,7 +314,7 @@ public final class Mod97 {
             return INVALID_REMAINDER;
         }
 
-        int total = 0;
+        long total = 0;
 
         // 1. BBAN
         for (int i = HEADER_LENGTH; i < len; i++) {
@@ -317,7 +332,7 @@ public final class Mod97 {
             }
         }
 
-        return total;
+        return (int) (total % MODULUS);
     }
 
     // -------------------------------------------------------------------------
@@ -352,14 +367,14 @@ public final class Mod97 {
                     offset, length, data.length));
         }
 
-        int remainder = 0;
+        long remainder = 0;
         for (int i = 0; i < length; i++) {
             remainder = accumulate(remainder, data[offset + i]);
             if (remainder == INVALID_REMAINDER) {
                 return INVALID_REMAINDER;
             }
         }
-        return remainder;
+        return (int) (remainder % MODULUS);
     }
 
     /**
@@ -390,14 +405,14 @@ public final class Mod97 {
                     offset, length, data.length()));
         }
 
-        int remainder = 0;
+        long remainder = 0;
         for (int i = 0; i < length; i++) {
             remainder = accumulate(remainder, data.charAt(offset + i));
             if (remainder == INVALID_REMAINDER) {
                 return INVALID_REMAINDER;
             }
         }
-        return remainder;
+        return (int) (remainder % MODULUS);
     }
 
     // -------------------------------------------------------------------------

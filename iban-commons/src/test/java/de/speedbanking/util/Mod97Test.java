@@ -15,6 +15,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.math.BigInteger;
 import java.nio.CharBuffer;
 
 /**
@@ -205,6 +206,26 @@ final class Mod97Test {
         assertThat(Mod97.calculate(input.toCharArray())).isEqualTo(result);
     }
 
+    // the running total is only reduced once it nears the long range, so long inputs
+    // and letters (two decimal places each) must still match an exact BigInteger reference
+    @ParameterizedTest(name = "[{index}] {0}")
+    @ValueSource(strings = {
+        "999999999999999999999999999999999999999999999999999999999999999999",
+        "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z",
+        "99999999999999999Z99999999999999999Z",
+        "MT84MALT011000012345MTLCAST001S",
+        "LC55HEMM000100010012001200023015",
+        "RU0204452560040702810412345678901"
+    })
+    void calculate_longInput_matchesBigIntegerReference(String input) {
+        String rearranged = input.substring(4) + input.substring(0, 4);
+        assertThat(Mod97.calculateRange(input, 0, input.length())).isEqualTo(referenceRemainder(input));
+        assertThat(Mod97.calculateRange(input.toCharArray(), 0, input.length())).isEqualTo(referenceRemainder(input));
+        assertThat(Mod97.calculate(input)).isEqualTo(referenceRemainder(rearranged));
+        assertThat(Mod97.calculate(input.toCharArray())).isEqualTo(referenceRemainder(rearranged));
+    }
+
     // -------------------------------------------------------------------------
     // calculateRange(char[], int, int)
     // -------------------------------------------------------------------------
@@ -316,6 +337,21 @@ final class Mod97Test {
         char[] data = "DE123456789".toCharArray();
         assertThat(Mod97.calculateRange(CharBuffer.wrap(data), 2, 5))
             .isEqualTo(Mod97.calculateRange(data, 2, 5));
+    }
+
+    /**
+     * Computes the Mod 97 remainder of the given digits and uppercase letters with {@link BigInteger}.
+     *
+     * @param input the characters to convert, letters count as {@code A=10 ... Z=35}
+     * @return the remainder in {@code [0, 96]}
+     */
+    private static int referenceRemainder(String input) {
+        StringBuilder digits = new StringBuilder();
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            digits.append(Character.isDigit(c) ? c - '0' : c - 'A' + 10);
+        }
+        return new BigInteger(digits.toString()).mod(BigInteger.valueOf(Mod97.MODULUS)).intValue();
     }
 
     // -------------------------------------------------------------------------
