@@ -125,6 +125,39 @@ public final class IbanConfig {
     }
 
     /**
+     * Returns whether this configuration enables National Check Digit validation.
+     * <p>
+     * Lets the validator read all settings from a single {@link #get()}, rather than
+     * going through the volatile fast path once per setting.
+     *
+     * @return {@code true} if enabled
+     * @since 1.8.15
+     */
+    boolean validatesNcd() {
+        return validateNcd;
+    }
+
+    /**
+     * Returns whether this configuration tolerates spaces.
+     *
+     * @return {@code true} if enabled
+     * @since 1.8.15
+     */
+    boolean allowsSpace() {
+        return allowSpace;
+    }
+
+    /**
+     * Returns whether this configuration accepts lowercase letters.
+     *
+     * @return {@code true} if enabled
+     * @since 1.8.15
+     */
+    boolean allowsLowercase() {
+        return allowLowercase;
+    }
+
+    /**
      * Installs a custom global configuration.
      * <p>
      * Must be called before the first invocation of {@link #get()} or any static

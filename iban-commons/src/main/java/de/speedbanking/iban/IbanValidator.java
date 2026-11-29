@@ -317,11 +317,12 @@ public final class IbanValidator {
 
         // normalize to shared char[] once - all downstream calls use direct array access
         char[] normIban = VALIDATION_BUFFER.get();
+        IbanConfig config = IbanConfig.get();
 
         len = normalize(iban, len,
             normIban,
-            IbanConfig.isAllowSpace(),
-            IbanConfig.isAllowLowercase());
+            config.allowsSpace(),
+            config.allowsLowercase());
 
         if (len < MIN_IBAN_LENGTH) { // MIN_IBAN_LENGTH includes check for invalid input
             return false;
@@ -333,7 +334,7 @@ public final class IbanValidator {
         return countryData != null
             && len == countryData.getIbanLength()
             // BBAN structure check (country-specific)
-            && getCountryValidator(countryData).validateIban(normIban)
+            && getCountryValidator(countryData).validateIban(normIban, config.validatesNcd())
             && Mod97.isValid(normIban, len);
     }
 
@@ -360,11 +361,12 @@ public final class IbanValidator {
         }
 
         char[] normIban = VALIDATION_BUFFER.get();
+        IbanConfig config = IbanConfig.get();
 
         len = normalize(iban, len,
             normIban,
-            IbanConfig.isAllowSpace(),
-            IbanConfig.isAllowLowercase());
+            config.allowsSpace(),
+            config.allowsLowercase());
 
         if (len < MIN_IBAN_LENGTH || len > MAX_IBAN_LENGTH) {
             return false;
@@ -374,7 +376,7 @@ public final class IbanValidator {
 
         return countryData != null
             && len == countryData.getIbanLength()
-            && getCountryValidator(countryData).validateIban(normIban)
+            && getCountryValidator(countryData).validateIban(normIban, config.validatesNcd())
             && Mod97.isValid(normIban, len);
     }
 
@@ -416,7 +418,8 @@ public final class IbanValidator {
             return IbanValidationResult.invalid(IbanValidationError.EMPTY);
         }
 
-        boolean allowLower = IbanConfig.isAllowLowercase();
+        IbanConfig config = IbanConfig.get();
+        boolean allowLower = config.allowsLowercase();
 
         // normalize to char[] once - all downstream calls use direct array access
         char[] normIban = VALIDATION_BUFFER.get();
@@ -451,7 +454,7 @@ public final class IbanValidator {
         }
 
         // check BBAN structure (country-specific)
-        if (!getCountryValidator(countryData).validateIban(normIban)) {
+        if (!getCountryValidator(countryData).validateIban(normIban, config.validatesNcd())) {
             return IbanValidationResult.invalid(IbanValidationError.INVALID_STRUCTURE, countryData);
         }
 
@@ -553,7 +556,8 @@ public final class IbanValidator {
             return IbanValidationResult.invalid(IbanValidationError.EMPTY);
         }
 
-        boolean allowLower = IbanConfig.isAllowLowercase();
+        IbanConfig config = IbanConfig.get();
+        boolean allowLower = config.allowsLowercase();
 
         char[] normIban = VALIDATION_BUFFER.get();
 
@@ -585,7 +589,7 @@ public final class IbanValidator {
             return IbanValidationResult.invalid(IbanValidationError.INVALID_CHECK_DIGITS, countryData);
         }
 
-        if (!getCountryValidator(countryData).validateIban(normIban)) {
+        if (!getCountryValidator(countryData).validateIban(normIban, config.validatesNcd())) {
             return IbanValidationResult.invalid(IbanValidationError.INVALID_STRUCTURE, countryData);
         }
 

@@ -126,7 +126,21 @@ final class CountryValidator {
      *         and, if present, its National Check Digit is valid, {@code false} otherwise
      */
     boolean validateIban(char[] iban) {
-        return validateBbanPattern(iban) && validateNationalCheckDigit(iban);
+        return validateIban(iban, IbanConfig.isValidateNcd());
+    }
+
+    /**
+     * Like {@link #validateIban(char[])}, but takes the NCD setting from the caller,
+     * which saves a further read of the global configuration on the hot path.
+     *
+     * @param iban        the fully assembled, normalized IBAN as a {@code char[]}
+     * @param validateNcd whether to check the National Check Digit, if the country has one
+     * @return {@code true} if the IBAN conforms to the country's structural rules
+     *         and, if checked, its National Check Digit is valid, {@code false} otherwise
+     * @since 1.8.15
+     */
+    boolean validateIban(char[] iban, boolean validateNcd) {
+        return validateBbanPattern(iban) && validateNationalCheckDigit(iban, validateNcd);
     }
 
     /**
@@ -167,8 +181,20 @@ final class CountryValidator {
      * @since 1.8.13
      */
     boolean validateNationalCheckDigit(char[] iban) {
+        return validateNationalCheckDigit(iban, IbanConfig.isValidateNcd());
+    }
+
+    /**
+     * Validates the National Check Digit (NCD) of the given IBAN if {@code validateNcd} is set.
+     *
+     * @param iban        the normalized IBAN as a {@code char[]}
+     * @param validateNcd whether to check the NCD at all
+     * @return {@code true} if the country has no NCD, {@code validateNcd} is {@code false},
+     *         or the NCD is valid
+     */
+    private boolean validateNationalCheckDigit(char[] iban, boolean validateNcd) {
         return ncdCalculator == null
-            || !IbanConfig.isValidateNcd()
+            || !validateNcd
             || ncdCalculator.validateNationalCheckDigit(iban);
     }
 
