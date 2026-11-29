@@ -423,6 +423,9 @@ All performance tests are fully open and available in the [SpeedBankingDe/iban-c
 ### Safer Bank Data Downloads
 Downloads and unpacked XLSX parts are capped at 64 MB, so an oversized response or a zip bomb only makes the refresh fail and the lookup keeps using the data it has. A redirect from HTTPS to plain HTTP is no longer followed.
 
+### Faster IBAN Validation
+`IbanValidator.isValid` is about 28% faster on valid IBANs. The Mod 97-10 checksum now reduces its running total only every 16 digits or so rather than on every character, which also speeds up `Iban.parse` and `IbanBuilder`.
+
 ### Iban Deserialization Fix
 An `Iban` created with national check digit validation turned off could not be deserialized in a JVM that has it turned on. Deserialization now checks length, country, BBAN pattern and checksum, but not the national check digit, so such values can be read back regardless of the `IbanConfig` in effect.
 
