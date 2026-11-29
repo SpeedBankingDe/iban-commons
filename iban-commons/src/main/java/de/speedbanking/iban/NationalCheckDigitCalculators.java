@@ -72,6 +72,15 @@ final class NationalCheckDigitCalculators {
      */
     private static final int CHECK_DIGIT_MAGIC_NUMBER = 98;
 
+    /**
+     * Upper bound of the unreduced running total in {@link #mod97French(char[], int, int)}.
+     * <p>
+     * Any total below it still fits into a {@code long} after appending a digit
+     * ({@code total * 10 + 9}), so the modulo operation can be deferred until the total
+     * reaches this bound.
+     */
+    private static final long FR_REDUCE_THRESHOLD     = (Long.MAX_VALUE - 9) / 10;
+
     /** Cache for single digits '0' through '9' as arrays. */
     private static final char[][] DIGIT_CACHE =
         IntStream.range(0, 10)
@@ -479,6 +488,9 @@ final class NationalCheckDigitCalculators {
      * Unlike {@link Mod97#calculateRange(CharSequence, int, int)} (ISO 7064, A=10...Z=35),
      * each letter is mapped to a <em>single</em> digit 1-9 (see {@link #getFrenchRIBValue(char)})
      * and fed as one digit into the streaming accumulator.
+     * <p>
+     * The running total is only reduced modulo {@value #MODULO_BASE} once it reaches
+     * {@link #FR_REDUCE_THRESHOLD}, roughly every 16 digits instead of on every character.
      *
      * @param data   the character array
      * @param offset start index (inclusive)
@@ -486,11 +498,14 @@ final class NationalCheckDigitCalculators {
      * @return MOD 97 remainder in range [0, 96]
      */
     static int mod97French(char[] data, int offset, int length) {
-        int remainder = 0;
+        long total = 0;
         for (int i = 0; i < length; i++) {
-            remainder = (remainder * 10 + getFrenchRIBValue(data[offset + i])) % MODULO_BASE;
+            total = total * 10 + getFrenchRIBValue(data[offset + i]);
+            if (total >= FR_REDUCE_THRESHOLD) {
+                total %= MODULO_BASE;
+            }
         }
-        return remainder;
+        return (int) (total % MODULO_BASE);
     }
 
     /**
@@ -744,9 +759,8 @@ final class NationalCheckDigitCalculators {
      * SWIFT IBAN Registry.
      * <p>
      * {@link #calculateNationalCheckDigit} returns the NCD already present in the
-     * IBAN unchanged (passthrough). {@link #validateNationalCheckDigit} (inherited from
-     * {@link NcdCalculatorBase}) will therefore always return {@code true} for a structurally
-     * valid IBAN of the correct length.
+     * IBAN unchanged (passthrough). {@link #validateNationalCheckDigit} always returns
+     * {@code true} without looking at the IBAN.
      *
      * @since 1.8.13
      */
@@ -770,6 +784,20 @@ final class NationalCheckDigitCalculators {
         @Override
         public char[] calculateNationalCheckDigit(char[] iban) {
             return ncdComponent.extractFrom(iban);
+        }
+
+        /**
+         * Accepts any NCD, since the country specifies no algorithm to check it against.
+         * <p>
+         * Skips the inherited compare, which would copy the NCD field only to compare it
+         * with itself.
+         *
+         * @param iban the normalized IBAN
+         * @return {@code true} always
+         */
+        @Override
+        public boolean validateNationalCheckDigit(char[] iban) {
+            return true;
         }
     }
 

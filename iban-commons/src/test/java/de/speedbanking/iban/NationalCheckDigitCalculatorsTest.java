@@ -11,7 +11,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
+import java.math.BigInteger;
 import java.util.stream.Stream;
 
 @SuppressWarnings({"checkstyle:MethodName", "PMD.LinguisticNaming"})
@@ -92,5 +94,49 @@ final class NationalCheckDigitCalculatorsTest {
     })
     void getFrenchRIBValue_character_returnsRibValue(char ch, int expected) {
         assertThat(NationalCheckDigitCalculators.getFrenchRIBValue(ch)).isEqualTo(expected);
+    }
+
+    // the running total is only reduced once it nears the long range, so inputs longer
+    // than 18 digits must still match an exact BigInteger reference
+    @ParameterizedTest(name = "[{index}] {0}")
+    @ValueSource(strings = {
+        "",
+        "0",
+        "999999999999999999",
+        "9999999999999999999",
+        "99999999999999999999999999999999999999999999999999999999999999999999",
+        "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "200410100505000013M02606",
+        "30002005500000157845Z02"
+    })
+    void mod97French_input_matchesBigIntegerReference(String input) {
+        assertThat(NationalCheckDigitCalculators.mod97French(input.toCharArray(), 0, input.length()))
+            .isEqualTo(referenceFrenchRemainder(input));
+    }
+
+    @ParameterizedTest(name = "[{index}] {0}")
+    @ValueSource(strings = {
+        "SE4550000000058398257466",
+        "SE4550000000058398257499",
+        "TR330006100519786457841326"
+    })
+    void validateNationalCheckDigit_noOpCalculator_returnsTrue(String iban) {
+        IbanRegistry countryData = IbanRegistry.valueOf(iban.substring(0, 2));
+        assertThat(NationalCheckDigitCalculators.forCountry(countryData).validateNationalCheckDigit(iban.toCharArray()))
+            .isTrue();
+    }
+
+    /**
+     * Computes the French RIB Mod 97 remainder of the given characters with {@link BigInteger}.
+     *
+     * @param input the characters to convert, letters count as their single RIB digit
+     * @return the remainder in {@code [0, 96]}
+     */
+    private static int referenceFrenchRemainder(String input) {
+        StringBuilder digits = new StringBuilder("0");
+        for (int i = 0; i < input.length(); i++) {
+            digits.append(NationalCheckDigitCalculators.getFrenchRIBValue(input.charAt(i)));
+        }
+        return new BigInteger(digits.toString()).mod(BigInteger.valueOf(97)).intValue();
     }
 }
