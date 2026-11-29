@@ -169,6 +169,8 @@ It downloads and re-parses each registered country's source and overwrites `{CC}
 a failure for one country is reported and leaves that country's existing file untouched, the tool then continues with the next country. This is a best-effort maintainer convenience, typically run once before cutting a release, not a CI gate, since it depends on outbound network access and on
 each loader's upstream source URL/format still being accurate. Review the resulting diff (in particular record counts and a few spot-checked entries) before committing.
 
+To make sure the refresh is not forgotten, `BundledBankDataAgeTest` fails the build once one of the bundled CSV files has not been modified for longer than `bankdata.bundled.maxAgeDays` (90 by default, set in this module's `pom.xml`). The age is taken from the file's last-modified time; pass `-Dbankdata.bundled.maxAgeDays=0` to skip the check.
+
 A country whose loader's `CountryBankDataLoader.allowsBundledSnapshot()` returns `false`
 (currently `CH` and `LI`, see [Data licensing](#data-licensing)) is always skipped and never
 written to disk, whether it was selected implicitly (no arguments) or named explicitly on the

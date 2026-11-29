@@ -38,6 +38,12 @@
         Switzerland (CH), Czech Republic (CZ), Belgium (BE), Poland (PL).
     </description>
 
+    <properties>
+        <!-- BundledBankDataAgeTest fails the build once a bundled src/main/resources/bankdata/*.csv
+             file has not been modified for longer than this many days; 0 disables the check -->
+        <bankdata.bundled.maxAgeDays>90</bankdata.bundled.maxAgeDays>
+    </properties>
+
     <dependencies>
 
         <dependency>
@@ -126,6 +132,8 @@
                 <configuration>
                     <systemPropertyVariables>
                         <de.speedbanking.bankdata.configFile>${project.build.testOutputDirectory}/test-bankdata-config.properties</de.speedbanking.bankdata.configFile>
+                        <de.speedbanking.bankdata.bundled.dir>${project.basedir}/src/main/resources/bankdata</de.speedbanking.bankdata.bundled.dir>
+                        <de.speedbanking.bankdata.bundled.maxAgeDays>${bankdata.bundled.maxAgeDays}</de.speedbanking.bankdata.bundled.maxAgeDays>
                         <!-- single-line, ISO-8601 UTC log output instead of java.util.logging's
                              default two-line, locale-dependent SimpleFormatter; see NaiveLogFormatter -->
                         <java.util.logging.config.file>${project.build.testOutputDirectory}/logging.properties</java.util.logging.config.file>
