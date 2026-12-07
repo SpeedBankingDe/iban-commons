@@ -8,10 +8,9 @@
 <p align="center">Ultra-fast, allocation-free, zero-dependency IBAN &amp; BIC toolkit for Java 8+</p>
 
 <div align="center">
-  <a href="https://central.sonatype.com/artifact/de.speedbanking/iban-commons"><img src="https://img.shields.io/maven-central/v/de.speedbanking/iban-commons?label=Maven%20Central&style=flat-square" alt="Maven Central Version"></a>
+  <a href="https://central.sonatype.com/artifact/de.speedbanking/iban-commons"><img src="https://img.shields.io/maven-metadata/v.svg?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fde%2Fspeedbanking%2Fiban-commons%2Fmaven-metadata.xml&label=Maven%20Central&style=flat-square" alt="Maven Central Version"></a>
   <a href="https://github.com/SpeedBankingDe/iban-commons/stargazers"><img src="https://img.shields.io/github/stars/SpeedBankingDe/iban-commons?logo=github&label=&logoColor=white&labelColor=555555&color=007ec6&style=flat-square" alt="GitHub Stars"></a>
   <a href="https://javadoc.io/doc/de.speedbanking/iban-commons"><img src="https://javadoc.io/badge2/de.speedbanking/iban-commons/javadoc.svg?style=flat-square" alt="Javadoc"></a>
-  <a href="https://apidia.net/mvn/de.speedbanking/iban-commons"><img src="https://apidia.net/mvn/de.speedbanking/iban-commons/badge_flat_square.svg" alt="APIdia"></a>
   <br>
   <a href="https://sonarcloud.io/summary/overall?id=SpeedBankingDe_iban-commons"><img src="https://img.shields.io/sonar/coverage/SpeedBankingDe_iban-commons?server=https%3A%2F%2Fsonarcloud.io&label=coverage&style=flat-square" alt="Test Coverage"></a>
   <a href="https://github.com/SpeedBankingDe/iban-commons/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SpeedBankingDe/iban-commons/ci.yml?label=Build%20(Linux%2FWin%2C%20JDK%208%2F21%2F25)&style=flat-square" alt="GitHub Actions Workflow Status"></a>
