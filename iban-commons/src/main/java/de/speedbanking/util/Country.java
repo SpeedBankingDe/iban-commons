@@ -671,7 +671,10 @@ public enum Country {
     private static final Alpha2EnumLookup<Country> LOOKUP = new Alpha2EnumLookup<>(Country.class, Country::name);
 
     /** The number of letters in an Alpha-3 code. */
-    private static final int                       ALPHA3_LEN = 3;
+    private static final int                       ALPHA3_LEN    = 3;
+
+    /** The number of letters A-Z, the radix of {@link #packAlpha3}. */
+    private static final int                       ALPHABET_SIZE = 26;
 
     /** The packed Alpha-3 codes of all constants in ascending order, see {@link #packAlpha3}. */
     private static final int[]                     ALPHA3_KEYS;
@@ -824,7 +827,7 @@ public enum Country {
         char c1 = code.charAt(0);
         char c2 = code.charAt(1);
         char c3 = code.charAt(2);
-        if (Alpha2EnumLookup.isNotUpperCase(c1) || Alpha2EnumLookup.isNotUpperCase(c2) || Alpha2EnumLookup.isNotUpperCase(c3)) {
+        if (!CharUtil.isUpperCase(c1) || !CharUtil.isUpperCase(c2) || !CharUtil.isUpperCase(c3)) {
             return null;
         }
         int idx = Arrays.binarySearch(ALPHA3_KEYS, packAlpha3(c1, c2, c3));
@@ -840,7 +843,7 @@ public enum Country {
      * @return the packed value
      */
     private static int packAlpha3(char c1, char c2, char c3) {
-        return ((c1 - 'A') * 26 + (c2 - 'A')) * 26 + (c3 - 'A');
+        return ((c1 - 'A') * ALPHABET_SIZE + (c2 - 'A')) * ALPHABET_SIZE + (c3 - 'A');
     }
 
     /**
