@@ -12,8 +12,10 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.nio.CharBuffer;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -82,6 +84,71 @@ final class CountryTest {
             .as("%s.getCountryName()", c.name())
             .isNotNull()
             .isNotBlank();
+    }
+
+    @DisplayName("getAlpha3() returns the correct ISO 3166-1 Alpha-3 code")
+    @ParameterizedTest(name = "[{index}] ''{0}'' -> ''{1}''")
+    @CsvSource(delimiter = '|', value = {
+        "DE | DEU",
+        "GB | GBR",
+        "CH | CHE",
+        "AX | ALA",
+        "SS | SSD",
+        "AQ | ATA",
+        "XK | XKX"
+    })
+    void getAlpha3_knownConstants_returnsCode(String code, String expected) {
+        assertThat(Country.valueOf(code).getAlpha3()).isEqualTo(expected);
+    }
+
+    // XK has no ISO Alpha-3 code, so the JDK does not know it either
+    @DisplayName("getAlpha3() agrees with the JDK locale data")
+    @ParameterizedTest(name = "[{index}] ''{0}''")
+    @EnumSource(value = Country.class, mode = EnumSource.Mode.EXCLUDE, names = "XK")
+    void getAlpha3_allConstants_matchesJdkLocale(Country c) {
+        Locale locale = new Locale.Builder().setRegion(c.name()).build();
+        assertThat(c.getAlpha3())
+            .as("%s.getAlpha3()", c.name())
+            .isEqualTo(locale.getISO3Country());
+    }
+
+    @Test
+    void getAlpha3_allConstants_uniqueThreeUppercaseLetters() {
+        assertThat(Country.values())
+            .extracting(Country::getAlpha3)
+            .allMatch(a3 -> a3.matches("[A-Z]{3}"))
+            .doesNotHaveDuplicates();
+    }
+
+    @DisplayName("fromAlpha3() returns the constant for its own Alpha-3 code")
+    @ParameterizedTest(name = "[{index}] ''{0}''")
+    @EnumSource(Country.class)
+    void fromAlpha3_allConstants_roundTrip(Country c) {
+        assertThat(Country.fromAlpha3(c.getAlpha3())).isSameAs(c);
+    }
+
+    @Test
+    void fromAlpha3_charBuffer_returnsCountry() {
+        assertThat(Country.fromAlpha3(CharBuffer.wrap("DEU"))).isSameAs(Country.DE);
+    }
+
+    @DisplayName("fromAlpha3() returns null for invalid or unknown codes")
+    @ParameterizedTest(name = "[{index}] ''{0}''")
+    @NullAndEmptySource
+    @ValueSource(strings = {
+        "DE",   // too short
+        "DEUT", // too long
+        " DEU", // leading whitespace
+        "deu",  // lowercase
+        "dEU",  // lowercase first letter
+        "DeU",  // lowercase second letter
+        "DEu",  // lowercase third letter
+        "D1U",  // contains digit
+        "AAA",  // well-formed, not assigned
+        "ZZZ"   // well-formed, not assigned
+    })
+    void fromAlpha3_invalidInput_returnsNull(String code) {
+        assertThat(Country.fromAlpha3(code)).isNull();
     }
 
     @DisplayName("getCurrencyCode() returns the correct ISO 4217 currency code")

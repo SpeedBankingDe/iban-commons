@@ -426,6 +426,9 @@ Downloads and unpacked XLSX parts are capped at 64 MB, so an oversized response 
 ### Faster IBAN Validation
 `IbanValidator.isValid` is about 23% faster on valid IBANs. The Mod 97-10 checksum now reduces its running total only every 16 digits or so rather than on every character, which also speeds up `Iban.parse` and `IbanBuilder`: building a German IBAN from bank code and account number is about 30% faster.
 
+### ISO 3166-1 Alpha-3 Codes
+`Country` now carries the three-letter ISO 3166-1 alpha-3 code: `Country.DE.getAlpha3()` returns `DEU`, and `Country.fromAlpha3("DEU")` looks a country up by it, allocation-free like `fromCode`. Kosovo has no ISO code and gets `XKX`, as used by the EU and the ECB.
+
 ### Iban Deserialization Fix
 An `Iban` created with national check digit validation turned off could not be deserialized in a JVM that has it turned on. Deserialization now checks length, country, BBAN pattern and checksum, but not the national check digit, so such values can be read back regardless of the `IbanConfig` in effect.
 
