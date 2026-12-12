@@ -15,14 +15,18 @@
  */
 package de.speedbanking.util;
 
+import static java.util.Comparator.comparing;
+
+import java.util.Arrays;
+
 /**
  * Enumeration of all officially assigned ISO 3166-1 Alpha-2 country codes
  * as published by the ISO 3166 Maintenance Agency.
  * <p>
  * Each constant carries the two-letter code (the enum name itself), the
  * corresponding English short name as specified in ISO 3166-1, the
- * primary ISO 4217 currency code used in that country or territory, and the
- * associated continent.
+ * three-letter ISO 3166-1 Alpha-3 code, the primary ISO 4217 currency code
+ * used in that country or territory, and the associated continent.
  * <p>
  * The list contains all <strong>249 currently assigned</strong> Alpha-2 codes
  * (status: 2025). It intentionally excludes:
@@ -36,7 +40,8 @@ package de.speedbanking.util;
  *   <li>
  *       User-assigned codes ({@code AA}, {@code QM}-{@code QZ}, {@code XA}-{@code XZ},
  *       {@code ZZ}) - <em>except</em> {@code XK} (Kosovo), which is widely adopted
- *       in banking and payment systems
+ *       in banking and payment systems; its Alpha-3 code {@code XKX} is likewise
+ *       user-assigned, as used by the EU and the ECB
  *   </li>
  * </ul>
  * <p>
@@ -62,611 +67,633 @@ public enum Country {
     // A
     // -------------------------------------------------------------------------
     /** Andorra */
-    AD("Andorra",                                              Currency.EUR, Continent.EUROPE),
+    AD("Andorra",                                              "AND", Currency.EUR, Continent.EUROPE),
     /** United Arab Emirates */
-    AE("United Arab Emirates",                                 Currency.AED, Continent.ASIA),
+    AE("United Arab Emirates",                                 "ARE", Currency.AED, Continent.ASIA),
     /** Afghanistan */
-    AF("Afghanistan",                                          Currency.AFN, Continent.ASIA),
+    AF("Afghanistan",                                          "AFG", Currency.AFN, Continent.ASIA),
     /** Antigua and Barbuda */
-    AG("Antigua and Barbuda",                                  Currency.XCD, Continent.NORTH_AMERICA),
+    AG("Antigua and Barbuda",                                  "ATG", Currency.XCD, Continent.NORTH_AMERICA),
     /** Anguilla */
-    AI("Anguilla",                                             Currency.XCD, Continent.NORTH_AMERICA),
+    AI("Anguilla",                                             "AIA", Currency.XCD, Continent.NORTH_AMERICA),
     /** Albania */
-    AL("Albania",                                              Currency.ALL, Continent.EUROPE),
+    AL("Albania",                                              "ALB", Currency.ALL, Continent.EUROPE),
     /** Armenia */
-    AM("Armenia",                                              Currency.AMD, Continent.ASIA),
+    AM("Armenia",                                              "ARM", Currency.AMD, Continent.ASIA),
     /** Angola */
-    AO("Angola",                                               Currency.AOA, Continent.AFRICA),
+    AO("Angola",                                               "AGO", Currency.AOA, Continent.AFRICA),
     /** Antarctica - no currency in use */
-    AQ("Antarctica",                                           null,         Continent.ANTARCTICA),
+    AQ("Antarctica",                                           "ATA", null,         Continent.ANTARCTICA),
     /** Argentina */
-    AR("Argentina",                                            Currency.ARS, Continent.SOUTH_AMERICA),
+    AR("Argentina",                                            "ARG", Currency.ARS, Continent.SOUTH_AMERICA),
     /** American Samoa */
-    AS("American Samoa",                                       Currency.USD, Continent.OCEANIA),
+    AS("American Samoa",                                       "ASM", Currency.USD, Continent.OCEANIA),
     /** Austria */
-    AT("Austria",                                              Currency.EUR, Continent.EUROPE),
+    AT("Austria",                                              "AUT", Currency.EUR, Continent.EUROPE),
     /** Australia */
-    AU("Australia",                                            Currency.AUD, Continent.OCEANIA),
+    AU("Australia",                                            "AUS", Currency.AUD, Continent.OCEANIA),
     /** Aruba */
-    AW("Aruba",                                                Currency.AWG, Continent.NORTH_AMERICA),
+    AW("Aruba",                                                "ABW", Currency.AWG, Continent.NORTH_AMERICA),
     /** Åland Islands */
-    AX("Åland Islands",                                        Currency.EUR, Continent.EUROPE),
+    AX("Åland Islands",                                        "ALA", Currency.EUR, Continent.EUROPE),
     /** Azerbaijan */
-    AZ("Azerbaijan",                                           Currency.AZN, Continent.ASIA),
+    AZ("Azerbaijan",                                           "AZE", Currency.AZN, Continent.ASIA),
 
     // -------------------------------------------------------------------------
     // B
     // -------------------------------------------------------------------------
     /** Bosnia and Herzegovina */
-    BA("Bosnia and Herzegovina",                               Currency.BAM, Continent.EUROPE),
+    BA("Bosnia and Herzegovina",                               "BIH", Currency.BAM, Continent.EUROPE),
     /** Barbados */
-    BB("Barbados",                                             Currency.BBD, Continent.NORTH_AMERICA),
+    BB("Barbados",                                             "BRB", Currency.BBD, Continent.NORTH_AMERICA),
     /** Bangladesh */
-    BD("Bangladesh",                                           Currency.BDT, Continent.ASIA),
+    BD("Bangladesh",                                           "BGD", Currency.BDT, Continent.ASIA),
     /** Belgium */
-    BE("Belgium",                                              Currency.EUR, Continent.EUROPE),
+    BE("Belgium",                                              "BEL", Currency.EUR, Continent.EUROPE),
     /** Burkina Faso */
-    BF("Burkina Faso",                                         Currency.XOF, Continent.AFRICA),
+    BF("Burkina Faso",                                         "BFA", Currency.XOF, Continent.AFRICA),
     /** Bulgaria */
-    BG("Bulgaria",                                             Currency.BGN, Continent.EUROPE),
+    BG("Bulgaria",                                             "BGR", Currency.BGN, Continent.EUROPE),
     /** Bahrain */
-    BH("Bahrain",                                              Currency.BHD, Continent.ASIA),
+    BH("Bahrain",                                              "BHR", Currency.BHD, Continent.ASIA),
     /** Burundi */
-    BI("Burundi",                                              Currency.BIF, Continent.AFRICA),
+    BI("Burundi",                                              "BDI", Currency.BIF, Continent.AFRICA),
     /** Benin */
-    BJ("Benin",                                                Currency.XOF, Continent.AFRICA),
+    BJ("Benin",                                                "BEN", Currency.XOF, Continent.AFRICA),
     /** Saint Barthélemy */
-    BL("Saint Barthélemy",                                     Currency.EUR, Continent.NORTH_AMERICA),
+    BL("Saint Barthélemy",                                     "BLM", Currency.EUR, Continent.NORTH_AMERICA),
     /** Bermuda */
-    BM("Bermuda",                                              Currency.BMD, Continent.NORTH_AMERICA),
+    BM("Bermuda",                                              "BMU", Currency.BMD, Continent.NORTH_AMERICA),
     /** Brunei Darussalam */
-    BN("Brunei Darussalam",                                    Currency.BND, Continent.ASIA),
+    BN("Brunei Darussalam",                                    "BRN", Currency.BND, Continent.ASIA),
     /** Bolivia (Plurinational State of) */
-    BO("Bolivia (Plurinational State of)",                     Currency.BOB, Continent.SOUTH_AMERICA),
+    BO("Bolivia (Plurinational State of)",                     "BOL", Currency.BOB, Continent.SOUTH_AMERICA),
     /** Bonaire, Sint Eustatius and Saba */
-    BQ("Bonaire, Sint Eustatius and Saba",                     Currency.USD, Continent.NORTH_AMERICA),
+    BQ("Bonaire, Sint Eustatius and Saba",                     "BES", Currency.USD, Continent.NORTH_AMERICA),
     /** Brazil */
-    BR("Brazil",                                               Currency.BRL, Continent.SOUTH_AMERICA),
+    BR("Brazil",                                               "BRA", Currency.BRL, Continent.SOUTH_AMERICA),
     /** Bahamas */
-    BS("Bahamas",                                              Currency.BSD, Continent.NORTH_AMERICA),
+    BS("Bahamas",                                              "BHS", Currency.BSD, Continent.NORTH_AMERICA),
     /** Bhutan */
-    BT("Bhutan",                                               Currency.BTN, Continent.ASIA),
+    BT("Bhutan",                                               "BTN", Currency.BTN, Continent.ASIA),
     /** Bouvet Island */
-    BV("Bouvet Island",                                        Currency.NOK, Continent.ANTARCTICA),
+    BV("Bouvet Island",                                        "BVT", Currency.NOK, Continent.ANTARCTICA),
     /** Botswana */
-    BW("Botswana",                                             Currency.BWP, Continent.AFRICA),
+    BW("Botswana",                                             "BWA", Currency.BWP, Continent.AFRICA),
     /** Belarus */
-    BY("Belarus",                                              Currency.BYN, Continent.EUROPE),
+    BY("Belarus",                                              "BLR", Currency.BYN, Continent.EUROPE),
     /** Belize */
-    BZ("Belize",                                               Currency.BZD, Continent.NORTH_AMERICA),
+    BZ("Belize",                                               "BLZ", Currency.BZD, Continent.NORTH_AMERICA),
 
     // -------------------------------------------------------------------------
     // C
     // -------------------------------------------------------------------------
     /** Canada */
-    CA("Canada",                                               Currency.CAD, Continent.NORTH_AMERICA),
+    CA("Canada",                                               "CAN", Currency.CAD, Continent.NORTH_AMERICA),
     /** Cocos (Keeling) Islands */
-    CC("Cocos (Keeling) Islands",                              Currency.AUD, Continent.OCEANIA),
+    CC("Cocos (Keeling) Islands",                              "CCK", Currency.AUD, Continent.OCEANIA),
     /** Congo, Democratic Republic of the */
-    CD("Congo, Democratic Republic of the",                    Currency.CDF, Continent.AFRICA),
+    CD("Congo, Democratic Republic of the",                    "COD", Currency.CDF, Continent.AFRICA),
     /** Central African Republic */
-    CF("Central African Republic",                             Currency.XAF, Continent.AFRICA),
+    CF("Central African Republic",                             "CAF", Currency.XAF, Continent.AFRICA),
     /** Congo */
-    CG("Congo",                                                Currency.XAF, Continent.AFRICA),
+    CG("Congo",                                                "COG", Currency.XAF, Continent.AFRICA),
     /** Switzerland */
-    CH("Switzerland",                                          Currency.CHF, Continent.EUROPE),
+    CH("Switzerland",                                          "CHE", Currency.CHF, Continent.EUROPE),
     /** Côte d'Ivoire */
-    CI("Côte d'Ivoire",                                        Currency.XOF, Continent.AFRICA),
+    CI("Côte d'Ivoire",                                        "CIV", Currency.XOF, Continent.AFRICA),
     /** Cook Islands */
-    CK("Cook Islands",                                         Currency.NZD, Continent.OCEANIA),
+    CK("Cook Islands",                                         "COK", Currency.NZD, Continent.OCEANIA),
     /** Chile */
-    CL("Chile",                                                Currency.CLP, Continent.SOUTH_AMERICA),
+    CL("Chile",                                                "CHL", Currency.CLP, Continent.SOUTH_AMERICA),
     /** Cameroon */
-    CM("Cameroon",                                             Currency.XAF, Continent.AFRICA),
+    CM("Cameroon",                                             "CMR", Currency.XAF, Continent.AFRICA),
     /** China */
-    CN("China",                                                Currency.CNY, Continent.ASIA),
+    CN("China",                                                "CHN", Currency.CNY, Continent.ASIA),
     /** Colombia */
-    CO("Colombia",                                             Currency.COP, Continent.SOUTH_AMERICA),
+    CO("Colombia",                                             "COL", Currency.COP, Continent.SOUTH_AMERICA),
     /** Costa Rica */
-    CR("Costa Rica",                                           Currency.CRC, Continent.NORTH_AMERICA),
+    CR("Costa Rica",                                           "CRI", Currency.CRC, Continent.NORTH_AMERICA),
     /** Cuba */
-    CU("Cuba",                                                 Currency.CUP, Continent.NORTH_AMERICA),
+    CU("Cuba",                                                 "CUB", Currency.CUP, Continent.NORTH_AMERICA),
     /** Cabo Verde */
-    CV("Cabo Verde",                                           Currency.CVE, Continent.AFRICA),
+    CV("Cabo Verde",                                           "CPV", Currency.CVE, Continent.AFRICA),
     /** Curaçao */
-    CW("Curaçao",                                              Currency.ANG, Continent.NORTH_AMERICA),
+    CW("Curaçao",                                              "CUW", Currency.ANG, Continent.NORTH_AMERICA),
     /** Christmas Island */
-    CX("Christmas Island",                                     Currency.AUD, Continent.OCEANIA),
+    CX("Christmas Island",                                     "CXR", Currency.AUD, Continent.OCEANIA),
     /** Cyprus */
-    CY("Cyprus",                                               Currency.EUR, Continent.EUROPE),
+    CY("Cyprus",                                               "CYP", Currency.EUR, Continent.EUROPE),
     /** Czechia */
-    CZ("Czechia",                                              Currency.CZK, Continent.EUROPE),
+    CZ("Czechia",                                              "CZE", Currency.CZK, Continent.EUROPE),
 
     // -------------------------------------------------------------------------
     // D
     // -------------------------------------------------------------------------
     /** Germany */
-    DE("Germany",                                              Currency.EUR, Continent.EUROPE),
+    DE("Germany",                                              "DEU", Currency.EUR, Continent.EUROPE),
     /** Djibouti */
-    DJ("Djibouti",                                             Currency.DJF, Continent.AFRICA),
+    DJ("Djibouti",                                             "DJI", Currency.DJF, Continent.AFRICA),
     /** Denmark */
-    DK("Denmark",                                              Currency.DKK, Continent.EUROPE),
+    DK("Denmark",                                              "DNK", Currency.DKK, Continent.EUROPE),
     /** Dominica */
-    DM("Dominica",                                             Currency.XCD, Continent.NORTH_AMERICA),
+    DM("Dominica",                                             "DMA", Currency.XCD, Continent.NORTH_AMERICA),
     /** Dominican Republic */
-    DO("Dominican Republic",                                   Currency.DOP, Continent.NORTH_AMERICA),
+    DO("Dominican Republic",                                   "DOM", Currency.DOP, Continent.NORTH_AMERICA),
     /** Algeria */
-    DZ("Algeria",                                              Currency.DZD, Continent.AFRICA),
+    DZ("Algeria",                                              "DZA", Currency.DZD, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // E
     // -------------------------------------------------------------------------
     /** Ecuador */
-    EC("Ecuador",                                              Currency.USD, Continent.SOUTH_AMERICA),
+    EC("Ecuador",                                              "ECU", Currency.USD, Continent.SOUTH_AMERICA),
     /** Estonia */
-    EE("Estonia",                                              Currency.EUR, Continent.EUROPE),
+    EE("Estonia",                                              "EST", Currency.EUR, Continent.EUROPE),
     /** Egypt */
-    EG("Egypt",                                                Currency.EGP, Continent.AFRICA),
+    EG("Egypt",                                                "EGY", Currency.EGP, Continent.AFRICA),
     /** Western Sahara */
-    EH("Western Sahara",                                       Currency.MAD, Continent.AFRICA),
+    EH("Western Sahara",                                       "ESH", Currency.MAD, Continent.AFRICA),
     /** Eritrea */
-    ER("Eritrea",                                              Currency.ERN, Continent.AFRICA),
+    ER("Eritrea",                                              "ERI", Currency.ERN, Continent.AFRICA),
     /** Spain */
-    ES("Spain",                                                Currency.EUR, Continent.EUROPE),
+    ES("Spain",                                                "ESP", Currency.EUR, Continent.EUROPE),
     /** Ethiopia */
-    ET("Ethiopia",                                             Currency.ETB, Continent.AFRICA),
+    ET("Ethiopia",                                             "ETH", Currency.ETB, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // F
     // -------------------------------------------------------------------------
     /** Finland */
-    FI("Finland",                                              Currency.EUR, Continent.EUROPE),
+    FI("Finland",                                              "FIN", Currency.EUR, Continent.EUROPE),
     /** Fiji */
-    FJ("Fiji",                                                 Currency.FJD, Continent.OCEANIA),
+    FJ("Fiji",                                                 "FJI", Currency.FJD, Continent.OCEANIA),
     /** Falkland Islands (Malvinas) */
-    FK("Falkland Islands (Malvinas)",                          Currency.FKP, Continent.SOUTH_AMERICA),
+    FK("Falkland Islands (Malvinas)",                          "FLK", Currency.FKP, Continent.SOUTH_AMERICA),
     /** Micronesia (Federated States of) */
-    FM("Micronesia (Federated States of)",                     Currency.USD, Continent.OCEANIA),
+    FM("Micronesia (Federated States of)",                     "FSM", Currency.USD, Continent.OCEANIA),
     /** Faroe Islands */
-    FO("Faroe Islands",                                        Currency.DKK, Continent.EUROPE),
+    FO("Faroe Islands",                                        "FRO", Currency.DKK, Continent.EUROPE),
     /** France */
-    FR("France",                                               Currency.EUR, Continent.EUROPE),
+    FR("France",                                               "FRA", Currency.EUR, Continent.EUROPE),
 
     // -------------------------------------------------------------------------
     // G
     // -------------------------------------------------------------------------
     /** Gabon */
-    GA("Gabon",                                                Currency.XAF, Continent.AFRICA),
+    GA("Gabon",                                                "GAB", Currency.XAF, Continent.AFRICA),
     /** United Kingdom of Great Britain and Northern Ireland */
-    GB("United Kingdom of Great Britain and Northern Ireland", Currency.GBP, Continent.EUROPE),
+    GB("United Kingdom of Great Britain and Northern Ireland", "GBR", Currency.GBP, Continent.EUROPE),
     /** Grenada */
-    GD("Grenada",                                              Currency.XCD, Continent.NORTH_AMERICA),
+    GD("Grenada",                                              "GRD", Currency.XCD, Continent.NORTH_AMERICA),
     /** Georgia */
-    GE("Georgia",                                              Currency.GEL, Continent.ASIA),
+    GE("Georgia",                                              "GEO", Currency.GEL, Continent.ASIA),
     /** French Guiana */
-    GF("French Guiana",                                        Currency.EUR, Continent.SOUTH_AMERICA),
+    GF("French Guiana",                                        "GUF", Currency.EUR, Continent.SOUTH_AMERICA),
     /** Guernsey */
-    GG("Guernsey",                                             Currency.GBP, Continent.EUROPE),
+    GG("Guernsey",                                             "GGY", Currency.GBP, Continent.EUROPE),
     /** Ghana */
-    GH("Ghana",                                                Currency.GHS, Continent.AFRICA),
+    GH("Ghana",                                                "GHA", Currency.GHS, Continent.AFRICA),
     /** Gibraltar */
-    GI("Gibraltar",                                            Currency.GIP, Continent.EUROPE),
+    GI("Gibraltar",                                            "GIB", Currency.GIP, Continent.EUROPE),
     /** Greenland */
-    GL("Greenland",                                            Currency.DKK, Continent.NORTH_AMERICA),
+    GL("Greenland",                                            "GRL", Currency.DKK, Continent.NORTH_AMERICA),
     /** Gambia */
-    GM("Gambia",                                               Currency.GMD, Continent.AFRICA),
+    GM("Gambia",                                               "GMB", Currency.GMD, Continent.AFRICA),
     /** Guinea */
-    GN("Guinea",                                               Currency.GNF, Continent.AFRICA),
+    GN("Guinea",                                               "GIN", Currency.GNF, Continent.AFRICA),
     /** Guadeloupe */
-    GP("Guadeloupe",                                           Currency.EUR, Continent.NORTH_AMERICA),
+    GP("Guadeloupe",                                           "GLP", Currency.EUR, Continent.NORTH_AMERICA),
     /** Equatorial Guinea */
-    GQ("Equatorial Guinea",                                    Currency.XAF, Continent.AFRICA),
+    GQ("Equatorial Guinea",                                    "GNQ", Currency.XAF, Continent.AFRICA),
     /** Greece */
-    GR("Greece",                                               Currency.EUR, Continent.EUROPE),
+    GR("Greece",                                               "GRC", Currency.EUR, Continent.EUROPE),
     /** Guatemala */
-    GT("Guatemala",                                            Currency.GTQ, Continent.NORTH_AMERICA),
+    GT("Guatemala",                                            "GTM", Currency.GTQ, Continent.NORTH_AMERICA),
     /** Guam */
-    GU("Guam",                                                 Currency.USD, Continent.OCEANIA),
+    GU("Guam",                                                 "GUM", Currency.USD, Continent.OCEANIA),
     /** Guinea-Bissau */
-    GW("Guinea-Bissau",                                        Currency.XOF, Continent.AFRICA),
+    GW("Guinea-Bissau",                                        "GNB", Currency.XOF, Continent.AFRICA),
     /** Guyana */
-    GY("Guyana",                                               Currency.GYD, Continent.SOUTH_AMERICA),
+    GY("Guyana",                                               "GUY", Currency.GYD, Continent.SOUTH_AMERICA),
 
     // -------------------------------------------------------------------------
     // H
     // -------------------------------------------------------------------------
     /** Hong Kong */
-    HK("Hong Kong",                                            Currency.HKD, Continent.ASIA),
+    HK("Hong Kong",                                            "HKG", Currency.HKD, Continent.ASIA),
     /** Heard Island and McDonald Islands */
-    HM("Heard Island and McDonald Islands",                    Currency.AUD, Continent.ANTARCTICA),
+    HM("Heard Island and McDonald Islands",                    "HMD", Currency.AUD, Continent.ANTARCTICA),
     /** Honduras */
-    HN("Honduras",                                             Currency.HNL, Continent.NORTH_AMERICA),
+    HN("Honduras",                                             "HND", Currency.HNL, Continent.NORTH_AMERICA),
     /** Croatia */
-    HR("Croatia",                                              Currency.EUR, Continent.EUROPE),
+    HR("Croatia",                                              "HRV", Currency.EUR, Continent.EUROPE),
     /** Haiti */
-    HT("Haiti",                                                Currency.HTG, Continent.NORTH_AMERICA),
+    HT("Haiti",                                                "HTI", Currency.HTG, Continent.NORTH_AMERICA),
     /** Hungary */
-    HU("Hungary",                                              Currency.HUF, Continent.EUROPE),
+    HU("Hungary",                                              "HUN", Currency.HUF, Continent.EUROPE),
 
     // -------------------------------------------------------------------------
     // I
     // -------------------------------------------------------------------------
     /** Indonesia */
-    ID("Indonesia",                                            Currency.IDR, Continent.ASIA),
+    ID("Indonesia",                                            "IDN", Currency.IDR, Continent.ASIA),
     /** Ireland */
-    IE("Ireland",                                              Currency.EUR, Continent.EUROPE),
+    IE("Ireland",                                              "IRL", Currency.EUR, Continent.EUROPE),
     /** Israel */
-    IL("Israel",                                               Currency.ILS, Continent.ASIA),
+    IL("Israel",                                               "ISR", Currency.ILS, Continent.ASIA),
     /** Isle of Man */
-    IM("Isle of Man",                                          Currency.GBP, Continent.EUROPE),
+    IM("Isle of Man",                                          "IMN", Currency.GBP, Continent.EUROPE),
     /** India */
-    IN("India",                                                Currency.INR, Continent.ASIA),
+    IN("India",                                                "IND", Currency.INR, Continent.ASIA),
     /** British Indian Ocean Territory */
-    IO("British Indian Ocean Territory",                       Currency.USD, Continent.ASIA),
+    IO("British Indian Ocean Territory",                       "IOT", Currency.USD, Continent.ASIA),
     /** Iraq */
-    IQ("Iraq",                                                 Currency.IQD, Continent.ASIA),
+    IQ("Iraq",                                                 "IRQ", Currency.IQD, Continent.ASIA),
     /** Iran (Islamic Republic of) */
-    IR("Iran (Islamic Republic of)",                           Currency.IRR, Continent.ASIA),
+    IR("Iran (Islamic Republic of)",                           "IRN", Currency.IRR, Continent.ASIA),
     /** Iceland */
-    IS("Iceland",                                              Currency.ISK, Continent.EUROPE),
+    IS("Iceland",                                              "ISL", Currency.ISK, Continent.EUROPE),
     /** Italy */
-    IT("Italy",                                                Currency.EUR, Continent.EUROPE),
+    IT("Italy",                                                "ITA", Currency.EUR, Continent.EUROPE),
 
     // -------------------------------------------------------------------------
     // J
     // -------------------------------------------------------------------------
     /** Jersey */
-    JE("Jersey",                                               Currency.GBP, Continent.EUROPE),
+    JE("Jersey",                                               "JEY", Currency.GBP, Continent.EUROPE),
     /** Jamaica */
-    JM("Jamaica",                                              Currency.JMD, Continent.NORTH_AMERICA),
+    JM("Jamaica",                                              "JAM", Currency.JMD, Continent.NORTH_AMERICA),
     /** Jordan */
-    JO("Jordan",                                               Currency.JOD, Continent.ASIA),
+    JO("Jordan",                                               "JOR", Currency.JOD, Continent.ASIA),
     /** Japan */
-    JP("Japan",                                                Currency.JPY, Continent.ASIA),
+    JP("Japan",                                                "JPN", Currency.JPY, Continent.ASIA),
 
     // -------------------------------------------------------------------------
     // K
     // -------------------------------------------------------------------------
     /** Kenya */
-    KE("Kenya",                                                Currency.KES, Continent.AFRICA),
+    KE("Kenya",                                                "KEN", Currency.KES, Continent.AFRICA),
     /** Kyrgyzstan */
-    KG("Kyrgyzstan",                                           Currency.KGS, Continent.ASIA),
+    KG("Kyrgyzstan",                                           "KGZ", Currency.KGS, Continent.ASIA),
     /** Cambodia */
-    KH("Cambodia",                                             Currency.KHR, Continent.ASIA),
+    KH("Cambodia",                                             "KHM", Currency.KHR, Continent.ASIA),
     /** Kiribati */
-    KI("Kiribati",                                             Currency.AUD, Continent.OCEANIA),
+    KI("Kiribati",                                             "KIR", Currency.AUD, Continent.OCEANIA),
     /** Comoros */
-    KM("Comoros",                                              Currency.KMF, Continent.AFRICA),
+    KM("Comoros",                                              "COM", Currency.KMF, Continent.AFRICA),
     /** Saint Kitts and Nevis */
-    KN("Saint Kitts and Nevis",                                Currency.XCD, Continent.NORTH_AMERICA),
+    KN("Saint Kitts and Nevis",                                "KNA", Currency.XCD, Continent.NORTH_AMERICA),
     /** Korea (Democratic People's Republic of) */
-    KP("Korea (Democratic People's Republic of)",              Currency.KPW, Continent.ASIA),
+    KP("Korea (Democratic People's Republic of)",              "PRK", Currency.KPW, Continent.ASIA),
     /** Korea, Republic of */
-    KR("Korea, Republic of",                                   Currency.KRW, Continent.ASIA),
+    KR("Korea, Republic of",                                   "KOR", Currency.KRW, Continent.ASIA),
     /** Kuwait */
-    KW("Kuwait",                                               Currency.KWD, Continent.ASIA),
+    KW("Kuwait",                                               "KWT", Currency.KWD, Continent.ASIA),
     /** Cayman Islands */
-    KY("Cayman Islands",                                       Currency.KYD, Continent.NORTH_AMERICA),
+    KY("Cayman Islands",                                       "CYM", Currency.KYD, Continent.NORTH_AMERICA),
     /** Kazakhstan */
-    KZ("Kazakhstan",                                           Currency.KZT, Continent.ASIA),
+    KZ("Kazakhstan",                                           "KAZ", Currency.KZT, Continent.ASIA),
 
     // -------------------------------------------------------------------------
     // L
     // -------------------------------------------------------------------------
     /** Lao People's Democratic Republic */
-    LA("Lao People's Democratic Republic",                     Currency.LAK, Continent.ASIA),
+    LA("Lao People's Democratic Republic",                     "LAO", Currency.LAK, Continent.ASIA),
     /** Lebanon */
-    LB("Lebanon",                                              Currency.LBP, Continent.ASIA),
+    LB("Lebanon",                                              "LBN", Currency.LBP, Continent.ASIA),
     /** Saint Lucia */
-    LC("Saint Lucia",                                          Currency.XCD, Continent.NORTH_AMERICA),
+    LC("Saint Lucia",                                          "LCA", Currency.XCD, Continent.NORTH_AMERICA),
     /** Liechtenstein */
-    LI("Liechtenstein",                                        Currency.CHF, Continent.EUROPE),
+    LI("Liechtenstein",                                        "LIE", Currency.CHF, Continent.EUROPE),
     /** Sri Lanka */
-    LK("Sri Lanka",                                            Currency.LKR, Continent.ASIA),
+    LK("Sri Lanka",                                            "LKA", Currency.LKR, Continent.ASIA),
     /** Liberia */
-    LR("Liberia",                                              Currency.LRD, Continent.AFRICA),
+    LR("Liberia",                                              "LBR", Currency.LRD, Continent.AFRICA),
     /** Lesotho */
-    LS("Lesotho",                                              Currency.LSL, Continent.AFRICA),
+    LS("Lesotho",                                              "LSO", Currency.LSL, Continent.AFRICA),
     /** Lithuania */
-    LT("Lithuania",                                            Currency.EUR, Continent.EUROPE),
+    LT("Lithuania",                                            "LTU", Currency.EUR, Continent.EUROPE),
     /** Luxembourg */
-    LU("Luxembourg",                                           Currency.EUR, Continent.EUROPE),
+    LU("Luxembourg",                                           "LUX", Currency.EUR, Continent.EUROPE),
     /** Latvia */
-    LV("Latvia",                                               Currency.EUR, Continent.EUROPE),
+    LV("Latvia",                                               "LVA", Currency.EUR, Continent.EUROPE),
     /** Libya */
-    LY("Libya",                                                Currency.LYD, Continent.AFRICA),
+    LY("Libya",                                                "LBY", Currency.LYD, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // M
     // -------------------------------------------------------------------------
     /** Morocco */
-    MA("Morocco",                                              Currency.MAD, Continent.AFRICA),
+    MA("Morocco",                                              "MAR", Currency.MAD, Continent.AFRICA),
     /** Monaco */
-    MC("Monaco",                                               Currency.EUR, Continent.EUROPE),
+    MC("Monaco",                                               "MCO", Currency.EUR, Continent.EUROPE),
     /** Moldova, Republic of */
-    MD("Moldova, Republic of",                                 Currency.MDL, Continent.EUROPE),
+    MD("Moldova, Republic of",                                 "MDA", Currency.MDL, Continent.EUROPE),
     /** Montenegro */
-    ME("Montenegro",                                           Currency.EUR, Continent.EUROPE),
+    ME("Montenegro",                                           "MNE", Currency.EUR, Continent.EUROPE),
     /** Saint Martin (French part) */
-    MF("Saint Martin (French part)",                           Currency.EUR, Continent.NORTH_AMERICA),
+    MF("Saint Martin (French part)",                           "MAF", Currency.EUR, Continent.NORTH_AMERICA),
     /** Madagascar */
-    MG("Madagascar",                                           Currency.MGA, Continent.AFRICA),
+    MG("Madagascar",                                           "MDG", Currency.MGA, Continent.AFRICA),
     /** Marshall Islands */
-    MH("Marshall Islands",                                     Currency.USD, Continent.OCEANIA),
+    MH("Marshall Islands",                                     "MHL", Currency.USD, Continent.OCEANIA),
     /** North Macedonia */
-    MK("North Macedonia",                                      Currency.MKD, Continent.EUROPE),
+    MK("North Macedonia",                                      "MKD", Currency.MKD, Continent.EUROPE),
     /** Mali */
-    ML("Mali",                                                 Currency.XOF, Continent.AFRICA),
+    ML("Mali",                                                 "MLI", Currency.XOF, Continent.AFRICA),
     /** Myanmar */
-    MM("Myanmar",                                              Currency.MMK, Continent.ASIA),
+    MM("Myanmar",                                              "MMR", Currency.MMK, Continent.ASIA),
     /** Mongolia */
-    MN("Mongolia",                                             Currency.MNT, Continent.ASIA),
+    MN("Mongolia",                                             "MNG", Currency.MNT, Continent.ASIA),
     /** Macao */
-    MO("Macao",                                                Currency.MOP, Continent.ASIA),
+    MO("Macao",                                                "MAC", Currency.MOP, Continent.ASIA),
     /** Northern Mariana Islands */
-    MP("Northern Mariana Islands",                             Currency.USD, Continent.OCEANIA),
+    MP("Northern Mariana Islands",                             "MNP", Currency.USD, Continent.OCEANIA),
     /** Martinique */
-    MQ("Martinique",                                           Currency.EUR, Continent.NORTH_AMERICA),
+    MQ("Martinique",                                           "MTQ", Currency.EUR, Continent.NORTH_AMERICA),
     /** Mauritania */
-    MR("Mauritania",                                           Currency.MRU, Continent.AFRICA),
+    MR("Mauritania",                                           "MRT", Currency.MRU, Continent.AFRICA),
     /** Montserrat */
-    MS("Montserrat",                                           Currency.XCD, Continent.NORTH_AMERICA),
+    MS("Montserrat",                                           "MSR", Currency.XCD, Continent.NORTH_AMERICA),
     /** Malta */
-    MT("Malta",                                                Currency.EUR, Continent.EUROPE),
+    MT("Malta",                                                "MLT", Currency.EUR, Continent.EUROPE),
     /** Mauritius */
-    MU("Mauritius",                                            Currency.MUR, Continent.AFRICA),
+    MU("Mauritius",                                            "MUS", Currency.MUR, Continent.AFRICA),
     /** Maldives */
-    MV("Maldives",                                             Currency.MVR, Continent.ASIA),
+    MV("Maldives",                                             "MDV", Currency.MVR, Continent.ASIA),
     /** Malawi */
-    MW("Malawi",                                               Currency.MWK, Continent.AFRICA),
+    MW("Malawi",                                               "MWI", Currency.MWK, Continent.AFRICA),
     /** Mexico */
-    MX("Mexico",                                               Currency.MXN, Continent.NORTH_AMERICA),
+    MX("Mexico",                                               "MEX", Currency.MXN, Continent.NORTH_AMERICA),
     /** Malaysia */
-    MY("Malaysia",                                             Currency.MYR, Continent.ASIA),
+    MY("Malaysia",                                             "MYS", Currency.MYR, Continent.ASIA),
     /** Mozambique */
-    MZ("Mozambique",                                           Currency.MZN, Continent.AFRICA),
+    MZ("Mozambique",                                           "MOZ", Currency.MZN, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // N
     // -------------------------------------------------------------------------
     /** Namibia */
-    NA("Namibia",                                              Currency.NAD, Continent.AFRICA),
+    NA("Namibia",                                              "NAM", Currency.NAD, Continent.AFRICA),
     /** New Caledonia */
-    NC("New Caledonia",                                        Currency.XPF, Continent.OCEANIA),
+    NC("New Caledonia",                                        "NCL", Currency.XPF, Continent.OCEANIA),
     /** Niger */
-    NE("Niger",                                                Currency.XOF, Continent.AFRICA),
+    NE("Niger",                                                "NER", Currency.XOF, Continent.AFRICA),
     /** Norfolk Island */
-    NF("Norfolk Island",                                       Currency.AUD, Continent.OCEANIA),
+    NF("Norfolk Island",                                       "NFK", Currency.AUD, Continent.OCEANIA),
     /** Nigeria */
-    NG("Nigeria",                                              Currency.NGN, Continent.AFRICA),
+    NG("Nigeria",                                              "NGA", Currency.NGN, Continent.AFRICA),
     /** Nicaragua */
-    NI("Nicaragua",                                            Currency.NIO, Continent.NORTH_AMERICA),
+    NI("Nicaragua",                                            "NIC", Currency.NIO, Continent.NORTH_AMERICA),
     /** Netherlands */
-    NL("Netherlands",                                          Currency.EUR, Continent.EUROPE),
+    NL("Netherlands",                                          "NLD", Currency.EUR, Continent.EUROPE),
     /** Norway */
-    NO("Norway",                                               Currency.NOK, Continent.EUROPE),
+    NO("Norway",                                               "NOR", Currency.NOK, Continent.EUROPE),
     /** Nepal */
-    NP("Nepal",                                                Currency.NPR, Continent.ASIA),
+    NP("Nepal",                                                "NPL", Currency.NPR, Continent.ASIA),
     /** Nauru */
-    NR("Nauru",                                                Currency.AUD, Continent.OCEANIA),
+    NR("Nauru",                                                "NRU", Currency.AUD, Continent.OCEANIA),
     /** Niue */
-    NU("Niue",                                                 Currency.NZD, Continent.OCEANIA),
+    NU("Niue",                                                 "NIU", Currency.NZD, Continent.OCEANIA),
     /** New Zealand */
-    NZ("New Zealand",                                          Currency.NZD, Continent.OCEANIA),
+    NZ("New Zealand",                                          "NZL", Currency.NZD, Continent.OCEANIA),
 
     // -------------------------------------------------------------------------
     // O
     // -------------------------------------------------------------------------
     /** Oman */
-    OM("Oman",                                                 Currency.OMR, Continent.ASIA),
+    OM("Oman",                                                 "OMN", Currency.OMR, Continent.ASIA),
 
     // -------------------------------------------------------------------------
     // P
     // -------------------------------------------------------------------------
     /** Panama */
-    PA("Panama",                                               Currency.USD, Continent.NORTH_AMERICA),
+    PA("Panama",                                               "PAN", Currency.USD, Continent.NORTH_AMERICA),
     /** Peru */
-    PE("Peru",                                                 Currency.PEN, Continent.SOUTH_AMERICA),
+    PE("Peru",                                                 "PER", Currency.PEN, Continent.SOUTH_AMERICA),
     /** French Polynesia */
-    PF("French Polynesia",                                     Currency.XPF, Continent.OCEANIA),
+    PF("French Polynesia",                                     "PYF", Currency.XPF, Continent.OCEANIA),
     /** Papua New Guinea */
-    PG("Papua New Guinea",                                     Currency.PGK, Continent.OCEANIA),
+    PG("Papua New Guinea",                                     "PNG", Currency.PGK, Continent.OCEANIA),
     /** Philippines */
-    PH("Philippines",                                          Currency.PHP, Continent.ASIA),
+    PH("Philippines",                                          "PHL", Currency.PHP, Continent.ASIA),
     /** Pakistan */
-    PK("Pakistan",                                             Currency.PKR, Continent.ASIA),
+    PK("Pakistan",                                             "PAK", Currency.PKR, Continent.ASIA),
     /** Poland */
-    PL("Poland",                                               Currency.PLN, Continent.EUROPE),
+    PL("Poland",                                               "POL", Currency.PLN, Continent.EUROPE),
     /** Saint Pierre and Miquelon */
-    PM("Saint Pierre and Miquelon",                            Currency.EUR, Continent.NORTH_AMERICA),
+    PM("Saint Pierre and Miquelon",                            "SPM", Currency.EUR, Continent.NORTH_AMERICA),
     /** Pitcairn */
-    PN("Pitcairn",                                             Currency.NZD, Continent.OCEANIA),
+    PN("Pitcairn",                                             "PCN", Currency.NZD, Continent.OCEANIA),
     /** Puerto Rico */
-    PR("Puerto Rico",                                          Currency.USD, Continent.NORTH_AMERICA),
+    PR("Puerto Rico",                                          "PRI", Currency.USD, Continent.NORTH_AMERICA),
     /** Palestine, State of */
-    PS("Palestine, State of",                                  Currency.ILS, Continent.ASIA),
+    PS("Palestine, State of",                                  "PSE", Currency.ILS, Continent.ASIA),
     /** Portugal */
-    PT("Portugal",                                             Currency.EUR, Continent.EUROPE),
+    PT("Portugal",                                             "PRT", Currency.EUR, Continent.EUROPE),
     /** Palau */
-    PW("Palau",                                                Currency.USD, Continent.OCEANIA),
+    PW("Palau",                                                "PLW", Currency.USD, Continent.OCEANIA),
     /** Paraguay */
-    PY("Paraguay",                                             Currency.PYG, Continent.SOUTH_AMERICA),
+    PY("Paraguay",                                             "PRY", Currency.PYG, Continent.SOUTH_AMERICA),
 
     // -------------------------------------------------------------------------
     // Q
     // -------------------------------------------------------------------------
     /** Qatar */
-    QA("Qatar",                                                Currency.QAR, Continent.ASIA),
+    QA("Qatar",                                                "QAT", Currency.QAR, Continent.ASIA),
 
     // -------------------------------------------------------------------------
     // R
     // -------------------------------------------------------------------------
     /** Réunion */
-    RE("Réunion",                                              Currency.EUR, Continent.AFRICA),
+    RE("Réunion",                                              "REU", Currency.EUR, Continent.AFRICA),
     /** Romania */
-    RO("Romania",                                              Currency.RON, Continent.EUROPE),
+    RO("Romania",                                              "ROU", Currency.RON, Continent.EUROPE),
     /** Serbia */
-    RS("Serbia",                                               Currency.RSD, Continent.EUROPE),
+    RS("Serbia",                                               "SRB", Currency.RSD, Continent.EUROPE),
     /** Russian Federation */
-    RU("Russian Federation",                                   Currency.RUB, Continent.EUROPE),
+    RU("Russian Federation",                                   "RUS", Currency.RUB, Continent.EUROPE),
     /** Rwanda */
-    RW("Rwanda",                                               Currency.RWF, Continent.AFRICA),
+    RW("Rwanda",                                               "RWA", Currency.RWF, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // S
     // -------------------------------------------------------------------------
     /** Saudi Arabia */
-    SA("Saudi Arabia",                                         Currency.SAR, Continent.ASIA),
+    SA("Saudi Arabia",                                         "SAU", Currency.SAR, Continent.ASIA),
     /** Solomon Islands */
-    SB("Solomon Islands",                                      Currency.SBD, Continent.OCEANIA),
+    SB("Solomon Islands",                                      "SLB", Currency.SBD, Continent.OCEANIA),
     /** Seychelles */
-    SC("Seychelles",                                           Currency.SCR, Continent.AFRICA),
+    SC("Seychelles",                                           "SYC", Currency.SCR, Continent.AFRICA),
     /** Sudan */
-    SD("Sudan",                                                Currency.SDG, Continent.AFRICA),
+    SD("Sudan",                                                "SDN", Currency.SDG, Continent.AFRICA),
     /** Sweden */
-    SE("Sweden",                                               Currency.SEK, Continent.EUROPE),
+    SE("Sweden",                                               "SWE", Currency.SEK, Continent.EUROPE),
     /** Singapore */
-    SG("Singapore",                                            Currency.SGD, Continent.ASIA),
+    SG("Singapore",                                            "SGP", Currency.SGD, Continent.ASIA),
     /** Saint Helena, Ascension and Tristan da Cunha */
-    SH("Saint Helena, Ascension and Tristan da Cunha",         Currency.SHP, Continent.AFRICA),
+    SH("Saint Helena, Ascension and Tristan da Cunha",         "SHN", Currency.SHP, Continent.AFRICA),
     /** Slovenia */
-    SI("Slovenia",                                             Currency.EUR, Continent.EUROPE),
+    SI("Slovenia",                                             "SVN", Currency.EUR, Continent.EUROPE),
     /** Svalbard and Jan Mayen */
-    SJ("Svalbard and Jan Mayen",                               Currency.NOK, Continent.EUROPE),
+    SJ("Svalbard and Jan Mayen",                               "SJM", Currency.NOK, Continent.EUROPE),
     /** Slovakia */
-    SK("Slovakia",                                             Currency.EUR, Continent.EUROPE),
+    SK("Slovakia",                                             "SVK", Currency.EUR, Continent.EUROPE),
     /** Sierra Leone */
-    SL("Sierra Leone",                                         Currency.SLE, Continent.AFRICA),
+    SL("Sierra Leone",                                         "SLE", Currency.SLE, Continent.AFRICA),
     /** San Marino */
-    SM("San Marino",                                           Currency.EUR, Continent.EUROPE),
+    SM("San Marino",                                           "SMR", Currency.EUR, Continent.EUROPE),
     /** Senegal */
-    SN("Senegal",                                              Currency.XOF, Continent.AFRICA),
+    SN("Senegal",                                              "SEN", Currency.XOF, Continent.AFRICA),
     /** Somalia */
-    SO("Somalia",                                              Currency.SOS, Continent.AFRICA),
+    SO("Somalia",                                              "SOM", Currency.SOS, Continent.AFRICA),
     /** Suriname */
-    SR("Suriname",                                             Currency.SRD, Continent.SOUTH_AMERICA),
+    SR("Suriname",                                             "SUR", Currency.SRD, Continent.SOUTH_AMERICA),
     /** South Sudan */
-    SS("South Sudan",                                          Currency.SSP, Continent.AFRICA),
+    SS("South Sudan",                                          "SSD", Currency.SSP, Continent.AFRICA),
     /** São Tomé and Príncipe */
-    ST("São Tomé and Príncipe",                                Currency.STN, Continent.AFRICA),
+    ST("São Tomé and Príncipe",                                "STP", Currency.STN, Continent.AFRICA),
     /** El Salvador */
-    SV("El Salvador",                                          Currency.USD, Continent.NORTH_AMERICA),
+    SV("El Salvador",                                          "SLV", Currency.USD, Continent.NORTH_AMERICA),
     /** Sint Maarten (Dutch part) */
-    SX("Sint Maarten (Dutch part)",                            Currency.ANG, Continent.NORTH_AMERICA),
+    SX("Sint Maarten (Dutch part)",                            "SXM", Currency.ANG, Continent.NORTH_AMERICA),
     /** Syrian Arab Republic */
-    SY("Syrian Arab Republic",                                 Currency.SYP, Continent.ASIA),
+    SY("Syrian Arab Republic",                                 "SYR", Currency.SYP, Continent.ASIA),
     /** Eswatini */
-    SZ("Eswatini",                                             Currency.SZL, Continent.AFRICA),
+    SZ("Eswatini",                                             "SWZ", Currency.SZL, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // T
     // -------------------------------------------------------------------------
     /** Turks and Caicos Islands */
-    TC("Turks and Caicos Islands",                             Currency.USD, Continent.NORTH_AMERICA),
+    TC("Turks and Caicos Islands",                             "TCA", Currency.USD, Continent.NORTH_AMERICA),
     /** Chad */
-    TD("Chad",                                                 Currency.XAF, Continent.AFRICA),
+    TD("Chad",                                                 "TCD", Currency.XAF, Continent.AFRICA),
     /** French Southern Territories */
-    TF("French Southern Territories",                          Currency.EUR, Continent.ANTARCTICA),
+    TF("French Southern Territories",                          "ATF", Currency.EUR, Continent.ANTARCTICA),
     /** Togo */
-    TG("Togo",                                                 Currency.XOF, Continent.AFRICA),
+    TG("Togo",                                                 "TGO", Currency.XOF, Continent.AFRICA),
     /** Thailand */
-    TH("Thailand",                                             Currency.THB, Continent.ASIA),
+    TH("Thailand",                                             "THA", Currency.THB, Continent.ASIA),
     /** Tajikistan */
-    TJ("Tajikistan",                                           Currency.TJS, Continent.ASIA),
+    TJ("Tajikistan",                                           "TJK", Currency.TJS, Continent.ASIA),
     /** Tokelau */
-    TK("Tokelau",                                              Currency.NZD, Continent.OCEANIA),
+    TK("Tokelau",                                              "TKL", Currency.NZD, Continent.OCEANIA),
     /** Timor-Leste */
-    TL("Timor-Leste",                                          Currency.USD, Continent.ASIA),
+    TL("Timor-Leste",                                          "TLS", Currency.USD, Continent.ASIA),
     /** Turkmenistan */
-    TM("Turkmenistan",                                         Currency.TMT, Continent.ASIA),
+    TM("Turkmenistan",                                         "TKM", Currency.TMT, Continent.ASIA),
     /** Tunisia */
-    TN("Tunisia",                                              Currency.TND, Continent.AFRICA),
+    TN("Tunisia",                                              "TUN", Currency.TND, Continent.AFRICA),
     /** Tonga */
-    TO("Tonga",                                                Currency.TOP, Continent.OCEANIA),
+    TO("Tonga",                                                "TON", Currency.TOP, Continent.OCEANIA),
     /** Türkiye */
-    TR("Türkiye",                                              Currency.TRY, Continent.ASIA),
+    TR("Türkiye",                                              "TUR", Currency.TRY, Continent.ASIA),
     /** Trinidad and Tobago */
-    TT("Trinidad and Tobago",                                  Currency.TTD, Continent.NORTH_AMERICA),
+    TT("Trinidad and Tobago",                                  "TTO", Currency.TTD, Continent.NORTH_AMERICA),
     /** Tuvalu */
-    TV("Tuvalu",                                               Currency.AUD, Continent.OCEANIA),
+    TV("Tuvalu",                                               "TUV", Currency.AUD, Continent.OCEANIA),
     /** Taiwan, Province of China */
-    TW("Taiwan, Province of China",                            Currency.TWD, Continent.ASIA),
+    TW("Taiwan, Province of China",                            "TWN", Currency.TWD, Continent.ASIA),
     /** Tanzania, United Republic of */
-    TZ("Tanzania, United Republic of",                         Currency.TZS, Continent.AFRICA),
+    TZ("Tanzania, United Republic of",                         "TZA", Currency.TZS, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // U
     // -------------------------------------------------------------------------
     /** Ukraine */
-    UA("Ukraine",                                              Currency.UAH, Continent.EUROPE),
+    UA("Ukraine",                                              "UKR", Currency.UAH, Continent.EUROPE),
     /** Uganda */
-    UG("Uganda",                                               Currency.UGX, Continent.AFRICA),
+    UG("Uganda",                                               "UGA", Currency.UGX, Continent.AFRICA),
     /** United States Minor Outlying Islands */
-    UM("United States Minor Outlying Islands",                 Currency.USD, Continent.OCEANIA),
+    UM("United States Minor Outlying Islands",                 "UMI", Currency.USD, Continent.OCEANIA),
     /** United States of America */
-    US("United States of America",                             Currency.USD, Continent.NORTH_AMERICA),
+    US("United States of America",                             "USA", Currency.USD, Continent.NORTH_AMERICA),
     /** Uruguay */
-    UY("Uruguay",                                              Currency.UYU, Continent.SOUTH_AMERICA),
+    UY("Uruguay",                                              "URY", Currency.UYU, Continent.SOUTH_AMERICA),
     /** Uzbekistan */
-    UZ("Uzbekistan",                                           Currency.UZS, Continent.ASIA),
+    UZ("Uzbekistan",                                           "UZB", Currency.UZS, Continent.ASIA),
 
     // -------------------------------------------------------------------------
     // V
     // -------------------------------------------------------------------------
     /** Holy See */
-    VA("Holy See",                                             Currency.EUR, Continent.EUROPE),
+    VA("Holy See",                                             "VAT", Currency.EUR, Continent.EUROPE),
     /** Saint Vincent and the Grenadines */
-    VC("Saint Vincent and the Grenadines",                     Currency.XCD, Continent.NORTH_AMERICA),
+    VC("Saint Vincent and the Grenadines",                     "VCT", Currency.XCD, Continent.NORTH_AMERICA),
     /** Venezuela (Bolivarian Republic of) */
-    VE("Venezuela (Bolivarian Republic of)",                   Currency.VES, Continent.SOUTH_AMERICA),
+    VE("Venezuela (Bolivarian Republic of)",                   "VEN", Currency.VES, Continent.SOUTH_AMERICA),
     /** Virgin Islands (British) */
-    VG("Virgin Islands (British)",                             Currency.USD, Continent.NORTH_AMERICA),
+    VG("Virgin Islands (British)",                             "VGB", Currency.USD, Continent.NORTH_AMERICA),
     /** Virgin Islands (U.S.) */
-    VI("Virgin Islands (U.S.)",                                Currency.USD, Continent.NORTH_AMERICA),
+    VI("Virgin Islands (U.S.)",                                "VIR", Currency.USD, Continent.NORTH_AMERICA),
     /** Viet Nam */
-    VN("Viet Nam",                                             Currency.VND, Continent.ASIA),
+    VN("Viet Nam",                                             "VNM", Currency.VND, Continent.ASIA),
     /** Vanuatu */
-    VU("Vanuatu",                                              Currency.VUV, Continent.OCEANIA),
+    VU("Vanuatu",                                              "VUT", Currency.VUV, Continent.OCEANIA),
 
     // -------------------------------------------------------------------------
     // W
     // -------------------------------------------------------------------------
     /** Wallis and Futuna */
-    WF("Wallis and Futuna",                                    Currency.XPF, Continent.OCEANIA),
+    WF("Wallis and Futuna",                                    "WLF", Currency.XPF, Continent.OCEANIA),
     /** Samoa */
-    WS("Samoa",                                                Currency.WST, Continent.OCEANIA),
+    WS("Samoa",                                                "WSM", Currency.WST, Continent.OCEANIA),
 
     // -------------------------------------------------------------------------
     // X  (user-assigned, but widely adopted in banking)
     // -------------------------------------------------------------------------
     /** Kosovo (user-assigned; widely adopted in banking and payment systems) */
-    XK("Kosovo",                                               Currency.EUR, Continent.EUROPE),
+    XK("Kosovo",                                               "XKX", Currency.EUR, Continent.EUROPE),
 
     // -------------------------------------------------------------------------
     // Y
     // -------------------------------------------------------------------------
     /** Yemen */
-    YE("Yemen",                                                Currency.YER, Continent.ASIA),
+    YE("Yemen",                                                "YEM", Currency.YER, Continent.ASIA),
     /** Mayotte */
-    YT("Mayotte",                                              Currency.EUR, Continent.AFRICA),
+    YT("Mayotte",                                              "MYT", Currency.EUR, Continent.AFRICA),
 
     // -------------------------------------------------------------------------
     // Z
     // -------------------------------------------------------------------------
     /** South Africa */
-    ZA("South Africa",                                         Currency.ZAR, Continent.AFRICA),
+    ZA("South Africa",                                         "ZAF", Currency.ZAR, Continent.AFRICA),
     /** Zambia */
-    ZM("Zambia",                                               Currency.ZMW, Continent.AFRICA),
+    ZM("Zambia",                                               "ZMB", Currency.ZMW, Continent.AFRICA),
     /** Zimbabwe */
-    ZW("Zimbabwe",                                             Currency.ZWG, Continent.AFRICA);
+    ZW("Zimbabwe",                                             "ZWE", Currency.ZWG, Continent.AFRICA);
 
     /**
      * Dedicated allocation-free registry lookup for {@code Country} constants mapped by their two-letter code.
      */
     private static final Alpha2EnumLookup<Country> LOOKUP = new Alpha2EnumLookup<>(Country.class, Country::name);
 
+    /** The number of letters in an Alpha-3 code. */
+    private static final int                       ALPHA3_LEN = 3;
+
+    /** The packed Alpha-3 codes of all constants in ascending order, see {@link #packAlpha3}. */
+    private static final int[]                     ALPHA3_KEYS;
+
+    /** The constants in the order of {@link #ALPHA3_KEYS}. */
+    private static final Country[]                 ALPHA3_COUNTRIES;
+
+    static {
+        ALPHA3_COUNTRIES = values();
+        Arrays.sort(ALPHA3_COUNTRIES, comparing(Country::getAlpha3));
+        ALPHA3_KEYS = new int[ALPHA3_COUNTRIES.length];
+        for (int i = 0; i < ALPHA3_COUNTRIES.length; i++) {
+            String code = ALPHA3_COUNTRIES[i].alpha3;
+            ALPHA3_KEYS[i] = packAlpha3(code.charAt(0), code.charAt(1), code.charAt(2));
+        }
+    }
+
     /** The English short country name as defined in ISO 3166-1. */
     private final String                           countryName;
+
+    /** The three-letter ISO 3166-1 Alpha-3 code. */
+    private final String                           alpha3;
 
     /**
      * The primary ISO 4217 currency used in this country or territory.
@@ -680,8 +707,9 @@ public enum Country {
      */
     private final Continent                        continent;
 
-    Country(String countryName, Currency currency, Continent continent) {
+    Country(String countryName, String alpha3, Currency currency, Continent continent) {
         this.countryName = countryName;
+        this.alpha3      = alpha3;
         this.currency    = currency;
         this.continent   = continent;
     }
@@ -704,6 +732,20 @@ public enum Country {
      */
     public String getCountryName() {
         return countryName;
+    }
+
+    /**
+     * Returns the three-letter ISO 3166-1 Alpha-3 code.
+     * <p>
+     * {@link #XK} (Kosovo) has no code assigned by ISO and returns the user-assigned
+     * {@code "XKX"}, as used by the EU and the ECB.
+     *
+     * @return the Alpha-3 code (e.g., {@code "DEU"}, {@code "CHE"}), never {@code null}
+     *
+     * @since 1.8.15
+     */
+    public String getAlpha3() {
+        return alpha3;
     }
 
     /**
@@ -760,6 +802,45 @@ public enum Country {
      */
     public static Country fromCode(CharSequence code) {
         return LOOKUP.fromCode(code);
+    }
+
+    /**
+     * Looks up the enum constant for the given three-letter ISO 3166-1 Alpha-3 code.
+     * <p>
+     * Like {@link #fromCode(CharSequence)}, the lookup is allocation-free and case-sensitive
+     * (e.g., {@code "DEU"} matches, {@code "deu"} does not), and whitespace is not stripped.
+     * {@code "XKX"} returns {@link #XK}.
+     *
+     * @param code the three-letter Alpha-3 code (case-sensitive); may be any {@link CharSequence}
+     * @return the matching {@link Country} constant,
+     *         or {@code null} if the code is {@code null}, not exactly three characters, or unknown
+     *
+     * @since 1.8.15
+     */
+    public static Country fromAlpha3(CharSequence code) {
+        if (code == null || code.length() != ALPHA3_LEN) {
+            return null;
+        }
+        char c1 = code.charAt(0);
+        char c2 = code.charAt(1);
+        char c3 = code.charAt(2);
+        if (Alpha2EnumLookup.isNotUpperCase(c1) || Alpha2EnumLookup.isNotUpperCase(c2) || Alpha2EnumLookup.isNotUpperCase(c3)) {
+            return null;
+        }
+        int idx = Arrays.binarySearch(ALPHA3_KEYS, packAlpha3(c1, c2, c3));
+        return idx >= 0 ? ALPHA3_COUNTRIES[idx] : null;
+    }
+
+    /**
+     * Packs three uppercase letters into a unique int between 0 and 17,575.
+     *
+     * @param c1 the first uppercase letter
+     * @param c2 the second uppercase letter
+     * @param c3 the third uppercase letter
+     * @return the packed value
+     */
+    private static int packAlpha3(char c1, char c2, char c3) {
+        return ((c1 - 'A') * 26 + (c2 - 'A')) * 26 + (c3 - 'A');
     }
 
     /**
