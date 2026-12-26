@@ -138,6 +138,7 @@
         <dep.plugin.checkstyle.version>3.6.0</dep.plugin.checkstyle.version>
         <dep.plugin.compiler.version>3.16.0</dep.plugin.compiler.version>
         <dep.plugin.cyclonedx.version>2.9.3</dep.plugin.cyclonedx.version>
+        <dep.plugin.dependency.version>3.11.0</dep.plugin.dependency.version>
         <dep.plugin.enforcer.version>3.7.0</dep.plugin.enforcer.version>
         <dep.plugin.figlet.version>1.2.0</dep.plugin.figlet.version>
         <dep.plugin.resources.version>3.5.0</dep.plugin.resources.version>
@@ -183,6 +184,18 @@
                 <version>${project.version}</version>
                 <type>test-jar</type>
                 <classifier>tests</classifier>
+            </dependency>
+
+            <!--
+                keeps the JUnit Platform artifacts (e.g. junit-platform-commons, used
+                directly by iban-commons-junit) in step with the Jupiter version
+            -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${dep.junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
 
             <dependency>
@@ -557,7 +570,6 @@
 
                                 <unCheckedPluginList>
                                     org.apache.maven.plugins:maven-clean-plugin,
-                                    org.apache.maven.plugins:maven-dependency-plugin,
                                     org.apache.maven.plugins:maven-deploy-plugin,
                                     org.apache.maven.plugins:maven-install-plugin,
                                     org.apache.maven.plugins:maven-site-plugin
@@ -572,6 +584,35 @@
                                 <goal>enforce</goal>
                             </goals>
                             <phase>validate</phase>
+                        </execution>
+                    </executions>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>${dep.plugin.dependency.version}</version>
+                    <executions>
+                        <execution>
+                            <!-- code may only compile against directly declared dependencies, not transitive ones -->
+                            <id>analyze-used-undeclared-dependencies</id>
+                            <goals>
+                                <goal>analyze-only</goal>
+                            </goals>
+                            <phase>process-test-classes</phase>
+                            <configuration>
+                                <failOnWarning>true</failOnWarning>
+                                <!-- unused dependencies are allowed, some are only needed at runtime -->
+                                <ignoredUnusedDeclaredDependencies>
+                                    <ignoredUnusedDeclaredDependency>*</ignoredUnusedDeclaredDependency>
+                                </ignoredUnusedDeclaredDependencies>
+                                <!-- parts of the junit-jupiter aggregator -->
+                                <ignoredUsedUndeclaredDependencies>
+                                    <ignoredUsedUndeclaredDependency>org.junit.jupiter:junit-jupiter-api</ignoredUsedUndeclaredDependency>
+                                    <ignoredUsedUndeclaredDependency>org.junit.jupiter:junit-jupiter-params</ignoredUsedUndeclaredDependency>
+                                    <ignoredUsedUndeclaredDependency>org.opentest4j:opentest4j</ignoredUsedUndeclaredDependency>
+                                </ignoredUsedUndeclaredDependencies>
+                            </configuration>
                         </execution>
                     </executions>
                 </plugin>
@@ -731,6 +772,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
             </plugin>
 
             <!-- Sources are attached here for the default build -->

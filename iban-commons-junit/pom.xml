@@ -83,6 +83,12 @@
             <!-- scope: compile (inherited from dependencyManagement) -->
         </dependency>
 
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-commons</artifactId>
+            <!-- AnnotationSupport; version from junit-bom, scope: compile -->
+        </dependency>
+
         <!-- Test dependencies for this module's own unit tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
