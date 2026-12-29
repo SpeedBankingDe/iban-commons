@@ -131,6 +131,7 @@
 
         <dep.pmd.version>7.30.0</dep.pmd.version>
         <check.pmd.ruleset>${project.rootDirectory}/build/pmd-rules.xml</check.pmd.ruleset>
+        <check.formatter.config>${project.rootDirectory}/build/eclipse-formatter.xml</check.formatter.config>
 
         <!-- Plugin versions (alphabetically) -->
         <dep.plugin.animal-sniffer.version>1.30.0</dep.plugin.animal-sniffer.version>
@@ -145,6 +146,7 @@
         <dep.plugin.error-prone.version>2.54.0</dep.plugin.error-prone.version>
         <dep.plugin.error-prone-support.version>0.32.0</dep.plugin.error-prone-support.version>
         <dep.plugin.exec.version>3.8.0</dep.plugin.exec.version>
+        <dep.plugin.formatter.version>2.29.0</dep.plugin.formatter.version>
         <dep.plugin.gpg.version>3.2.8</dep.plugin.gpg.version>
         <dep.plugin.jacoco.version>0.8.16</dep.plugin.jacoco.version>
         <dep.plugin.jar.version>3.5.1</dep.plugin.jar.version>
@@ -456,6 +458,23 @@
                             <!-- fail before lengthy test execution -->
                         </execution>
                     </executions>
+                </plugin>
+
+                <plugin>
+                    <!-- https://code.revelc.net/formatter-maven-plugin/ -->
+                    <!-- format the sources by hand: mvn formatter:format -->
+                    <groupId>net.revelc.code.formatter</groupId>
+                    <artifactId>formatter-maven-plugin</artifactId>
+                    <version>${dep.plugin.formatter.version}</version>
+                    <configuration>
+                        <configFile>${check.formatter.config}</configFile>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                        <lineEnding>LF</lineEnding>
+                        <excludes>
+                            <!-- partly generated, has to stay identical to the generator output -->
+                            <exclude>**/IbanRegistry.java</exclude>
+                        </excludes>
+                    </configuration>
                 </plugin>
 
                 <plugin>
