@@ -52,19 +52,19 @@ import de.speedbanking.util.CharUtil;
 final class CountryValidator {
 
     /** Empty range array for character types that need no check. */
-    private static final int[]                 NO_RANGES = new int[0];
+    private static final int[] NO_RANGES = new int[0];
 
     /** Country-specific registry data, always a base country. */
-    private final IbanRegistry                 countryData;
+    private final IbanRegistry countryData;
 
     /** Begin (inclusive) and end (exclusive) index pairs of the IBAN ranges that must be all digits. */
-    private final int[]                        digitRanges;
+    private final int[] digitRanges;
 
     /** Begin (inclusive) and end (exclusive) index pairs of the IBAN ranges that must be all uppercase letters. */
-    private final int[]                        upperCaseRanges;
+    private final int[] upperCaseRanges;
 
     /** Begin (inclusive) and end (exclusive) index pairs of the IBAN ranges that must be all digits or uppercase letters. */
-    private final int[]                        digitOrUpperCaseRanges;
+    private final int[] digitOrUpperCaseRanges;
 
     /** The NCD calculator of the country, {@code null} if the country has no NCD. */
     private final NationalCheckDigitCalculator ncdCalculator;

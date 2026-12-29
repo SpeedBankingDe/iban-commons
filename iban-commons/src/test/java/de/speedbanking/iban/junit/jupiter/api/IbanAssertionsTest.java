@@ -400,7 +400,7 @@ final class IbanAssertionsTest {
     @DisplayName("Comparison assertions - boundary cases with DK and GL")
     @Test
     void comparisonAssertions_boundaries() {
-        Iban lower  = Iban.of("DK5000400440116243");
+        Iban lower = Iban.of("DK5000400440116243");
         Iban higher = Iban.of(VALID_GL);
 
         assertThatIban(lower).isLessThan(higher);
@@ -412,7 +412,7 @@ final class IbanAssertionsTest {
     @DisplayName("Comparison assertions - isLessThan fails with descriptive message")
     @Test
     void comparisonAssertions_isLessThan_fail() {
-        Iban lower  = Iban.of("DK5000400440116243");
+        Iban lower = Iban.of("DK5000400440116243");
         Iban higher = Iban.of(VALID_GL);
         assertThatThrownBy(() -> assertThatIban(higher).isLessThan(lower))
             .isInstanceOf(AssertionError.class)
@@ -422,7 +422,7 @@ final class IbanAssertionsTest {
     @DisplayName("Comparison assertions - isLessThanOrEqualTo fails when actual is greater")
     @Test
     void comparisonAssertions_isLessThanOrEqualTo_fail() {
-        Iban lower  = Iban.of("DK5000400440116243");
+        Iban lower = Iban.of("DK5000400440116243");
         Iban higher = Iban.of(VALID_GL);
         assertThatThrownBy(() -> assertThatIban(higher).isLessThanOrEqualTo(lower))
             .isInstanceOf(AssertionError.class)
@@ -432,7 +432,7 @@ final class IbanAssertionsTest {
     @DisplayName("Comparison assertions - isGreaterThan fails with descriptive message")
     @Test
     void comparisonAssertions_isGreaterThan_fail() {
-        Iban lower  = Iban.of("DK5000400440116243");
+        Iban lower = Iban.of("DK5000400440116243");
         Iban higher = Iban.of(VALID_GL);
         assertThatThrownBy(() -> assertThatIban(lower).isGreaterThan(higher))
             .isInstanceOf(AssertionError.class)
@@ -442,7 +442,7 @@ final class IbanAssertionsTest {
     @DisplayName("Comparison assertions - isGreaterThanOrEqualTo fails when actual is less")
     @Test
     void comparisonAssertions_isGreaterThanOrEqualTo_fail() {
-        Iban lower  = Iban.of("DK5000400440116243");
+        Iban lower = Iban.of("DK5000400440116243");
         Iban higher = Iban.of(VALID_GL);
         assertThatThrownBy(() -> assertThatIban(lower).isGreaterThanOrEqualTo(higher))
             .isInstanceOf(AssertionError.class)

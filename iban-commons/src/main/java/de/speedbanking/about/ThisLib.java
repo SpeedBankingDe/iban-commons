@@ -86,13 +86,13 @@ public final class ThisLib {
         }
 
         List<Map.Entry<String, Optional<String>>> metadata = Arrays.asList(
-            entry("Vendor",      getAttribute(manifest, "Implementation-Vendor")),
-            entry("Build JDK",   getAttribute(manifest, "Build-Jdk-Spec")),
-            entry("Build Time",  getAttribute(manifest, "Build-Time")),
-            entry("Git Commit",  getAttribute(manifest, "Git-Commit-Id", "X-BasePOM-Git-Commit-Id")),
-            entry("Git Branch",  getAttribute(manifest, "Git-Branch")),
-            entry("Homepage",    getAttribute(manifest, "Project-Url")),
-            entry("Issues",      getAttribute(manifest, "Issue-Management-Url")),
+            entry("Vendor", getAttribute(manifest, "Implementation-Vendor")),
+            entry("Build JDK", getAttribute(manifest, "Build-Jdk-Spec")),
+            entry("Build Time", getAttribute(manifest, "Build-Time")),
+            entry("Git Commit", getAttribute(manifest, "Git-Commit-Id", "X-BasePOM-Git-Commit-Id")),
+            entry("Git Branch", getAttribute(manifest, "Git-Branch")),
+            entry("Homepage", getAttribute(manifest, "Project-Url")),
+            entry("Issues", getAttribute(manifest, "Issue-Management-Url")),
             entry("Source Code", getAttribute(manifest, "Scm-Url")));
 
         for (Map.Entry<String, Optional<String>> entry : metadata) {
@@ -103,7 +103,7 @@ public final class ThisLib {
 
         if (sb.length() > 0) {
             sb.append(nl)
-              .append("Please note: This JAR is a software library and not intended for direct CLI execution.").append(nl);
+                .append("Please note: This JAR is a software library and not intended for direct CLI execution.").append(nl);
         }
 
         return sb.toString();

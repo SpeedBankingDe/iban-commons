@@ -380,7 +380,7 @@ public final class IbanPatternConverter {
         private final List<Segment> list;
 
         /** The combined length of all segments, computed once on construction. */
-        private final int           totalLength;
+        private final int totalLength;
 
         /**
          * Wraps the given list, which must not be modified afterwards.

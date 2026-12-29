@@ -95,7 +95,7 @@ final class IbanRegistrySourceTest {
 
     @Test
     void countryType_BASE_and_DERIVED_partitionAllEntries() {
-        long base    = countArguments(IbanRegistrySourceBase.class);
+        long base = countArguments(IbanRegistrySourceBase.class);
         long derived = countArguments(IbanRegistrySourceDerived.class);
         assertThat(base + derived).isEqualTo(TOTAL);
     }
@@ -124,7 +124,7 @@ final class IbanRegistrySourceTest {
 
     @Test
     void sepa_YES_and_NO_partitionAllEntries() {
-        long sepa    = countArguments(IbanRegistrySourceSepaYes.class);
+        long sepa = countArguments(IbanRegistrySourceSepaYes.class);
         long nonSepa = countArguments(IbanRegistrySourceSepaNo.class);
         assertThat(sepa + nonSepa).isEqualTo(TOTAL);
     }
@@ -188,9 +188,9 @@ final class IbanRegistrySourceTest {
 
     @Test
     void currency_multipleValues_yieldsEntriesMatchingAny() {
-        long eurGbp  = countArguments(IbanRegistrySourceEurGbp.class);
-        long eur     = countArguments(IbanRegistrySourceEur.class);
-        long gbp     = countArguments(IbanRegistrySourceGbp.class);
+        long eurGbp = countArguments(IbanRegistrySourceEurGbp.class);
+        long eur = countArguments(IbanRegistrySourceEur.class);
+        long gbp = countArguments(IbanRegistrySourceGbp.class);
         // EUR ∪ GBP (no overlap between EUR and GBP countries)
         assertThat(eurGbp).isEqualTo(eur + gbp);
     }
@@ -213,21 +213,21 @@ final class IbanRegistrySourceTest {
     @Test
     void filterMode_ANY_producesUnionLargerThanIntersection() {
         long andCount = countArguments(IbanRegistrySourceSepaYesEurAnd.class);
-        long orCount  = countArguments(IbanRegistrySourceSepaYesEurOr.class);
+        long orCount = countArguments(IbanRegistrySourceSepaYesEurOr.class);
         assertThat(orCount).isGreaterThanOrEqualTo(andCount);
     }
 
     @IbanRegistrySource(sepa = IbanRegistrySource.Sepa.YES, currency = "EUR",
-                        filterMode = IbanRegistrySource.FilterMode.ALL)
+        filterMode = IbanRegistrySource.FilterMode.ALL)
     private @interface IbanRegistrySourceSepaYesEurAnd {}
 
     @IbanRegistrySource(sepa = IbanRegistrySource.Sepa.YES, currency = "EUR",
-                        filterMode = IbanRegistrySource.FilterMode.ANY)
+        filterMode = IbanRegistrySource.FilterMode.ANY)
     private @interface IbanRegistrySourceSepaYesEurOr {}
 
     @ParameterizedTest
     @IbanRegistrySource(sepa = IbanRegistrySource.Sepa.YES, currency = "EUR",
-                        filterMode = IbanRegistrySource.FilterMode.ALL)
+        filterMode = IbanRegistrySource.FilterMode.ALL)
     void filterMode_ALL_sepaAndEur_yieldsOnlyEurozone(IbanRegistry entry) {
         assertThat(entry.isSepa()).isTrue();
         de.speedbanking.util.Country iso = de.speedbanking.util.Country.fromCode(entry.name());
@@ -249,7 +249,7 @@ final class IbanRegistrySourceTest {
     }
 
     @IbanRegistrySource(value = {IbanRegistry.DE, IbanRegistry.AE},
-                        sepa = IbanRegistrySource.Sepa.YES)
+        sepa = IbanRegistrySource.Sepa.YES)
     private @interface IbanRegistrySourceDeAeSepaYes {}
 
     // =========================================================================
@@ -263,7 +263,7 @@ final class IbanRegistrySourceTest {
     }
 
     @IbanRegistrySource(value = {IbanRegistry.DE, IbanRegistry.AT, IbanRegistry.CH},
-                        exclude = {IbanRegistry.CH})
+        exclude = {IbanRegistry.CH})
     private @interface IbanRegistrySourceDeAtChExcludeCh {}
 
     // =========================================================================

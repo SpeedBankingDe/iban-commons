@@ -62,9 +62,9 @@ public final class BankDataLoaderAt extends AbstractCountryBankDataLoader<BankDa
     /** Default remote source URI: the OeNB's full SEPA payment directory CSV, no login required. */
     public static final URI DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("AT");
 
-    private static final char   FIELD_SEPARATOR    = ';';
+    private static final char FIELD_SEPARATOR = ';';
 
-    private static final String HEADER_MARKER      = "Bankleitzahl";
+    private static final String HEADER_MARKER = "Bankleitzahl";
 
     enum Column implements ColumnDefinition {
 

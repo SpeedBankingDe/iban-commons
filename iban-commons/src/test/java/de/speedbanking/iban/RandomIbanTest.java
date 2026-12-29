@@ -195,7 +195,7 @@ final class RandomIbanTest {
 
     @Test
     void builder_seed_isDeterministic() {
-        Iban first  = RandomIban.builder().country("DE").seed(7L).build();
+        Iban first = RandomIban.builder().country("DE").seed(7L).build();
         Iban second = RandomIban.builder().country("DE").seed(7L).build();
 
         assertThat(first.toString()).isEqualTo(second.toString());
@@ -384,7 +384,7 @@ final class RandomIbanTest {
         Random r1 = new Random(42L);
         Random r2 = new Random(42L);
 
-        String first  = RandomIban.invalidString(IbanRegistry.DE, r1);
+        String first = RandomIban.invalidString(IbanRegistry.DE, r1);
         String second = RandomIban.invalidString(IbanRegistry.DE, r2);
 
         assertThat(first).isEqualTo(second);
@@ -443,4 +443,3 @@ final class RandomIbanTest {
             "Could not find a seed producing nextInt(" + bound + ") == " + target);
     }
 }
-

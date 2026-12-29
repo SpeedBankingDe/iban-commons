@@ -47,7 +47,7 @@ final class BankDataDeduplicator {
      */
     BankData deduplicate(BankData data) {
         return BankData.builder(share(data.getCountryCode()), share(data.getBankCode()),
-                share(data.getBankName()), share(data.getSourceVersion()))
+            share(data.getBankName()), share(data.getSourceVersion()))
             .branchCode(share(data.getBranchCode()))
             .bic(share(data.getBic()))
             .postalCode(share(data.getPostalCode()))

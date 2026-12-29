@@ -53,10 +53,10 @@ public final class BankDataLoaderCz extends AbstractCountryBankDataLoader<BankDa
      * Default remote source URI: the Czech National Bank's bank code list CSV download, no login
      * required.
      */
-    public static final URI     DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("CZ");
+    public static final URI DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("CZ");
 
-    private static final char   FIELD_SEPARATOR    = ';';
-    private static final int    HEADER_ROW_COUNT   = 1;
+    private static final char FIELD_SEPARATOR  = ';';
+    private static final int  HEADER_ROW_COUNT = 1;
 
     /**
      * Columns of the CNB bank code list, by zero-based position.

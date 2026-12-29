@@ -38,16 +38,16 @@ import java.util.Objects;
 public abstract class InvalidBaseException extends RuntimeException {
 
     /** Serial version UID. */
-    private static final long     serialVersionUID = 42L;
+    private static final long serialVersionUID = 42L;
 
     /** The specific reason why validation failed. */
     private final ValidationError reason;
 
     /** The optional input found to be erroneous, stored verbatim (untrimmed); {@code null} only if the input itself was {@code null}. */
-    private final String          input;
+    private final String input;
 
     /** The optional ISO country code associated with the validation failure, trimmed and upper-cased to {@code null} if blank. */
-    private final String          countryCode;
+    private final String countryCode;
 
     /**
      * Constructs a new exception with the specified validation failure reason, erroneous input, and optional country code.

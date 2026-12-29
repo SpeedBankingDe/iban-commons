@@ -61,10 +61,10 @@ import java.util.stream.IntStream;
 final class NationalCheckDigitCalculators {
 
     /** IBAN index at which the BBAN starts (always 4: country code + 2 check digits). */
-    private static final int BBAN_START               = IbanRegistry.INDEX_BBAN;
+    private static final int BBAN_START = IbanRegistry.INDEX_BBAN;
 
     /** Modulus used by ISO 7064 MOD 97-10 algorithms. */
-    private static final int MODULO_BASE              = 97;
+    private static final int MODULO_BASE = 97;
 
     /**
      * Magic constant for the MOD 97-10 NCD formula: {@code NCD = 98 - remainder}.
@@ -79,7 +79,7 @@ final class NationalCheckDigitCalculators {
      * ({@code total * 10 + 9}), so the modulo operation can be deferred until the total
      * reaches this bound.
      */
-    private static final long FR_REDUCE_THRESHOLD     = (Long.MAX_VALUE - 9) / 10;
+    private static final long FR_REDUCE_THRESHOLD = (Long.MAX_VALUE - 9) / 10;
 
     /** Cache for single digits '0' through '9' as arrays. */
     private static final char[][] DIGIT_CACHE =
@@ -190,7 +190,7 @@ final class NationalCheckDigitCalculators {
      * @param countries the base countries using the algorithm
      */
     private static void register(Map<Country, Function<IbanRegistry, NationalCheckDigitCalculator>> factories,
-        Function<IbanRegistry, NationalCheckDigitCalculator> factory, Country... countries) {
+            Function<IbanRegistry, NationalCheckDigitCalculator> factory, Country... countries) {
         for (Country country : countries) {
             factories.put(country, factory);
         }
@@ -205,7 +205,7 @@ final class NationalCheckDigitCalculators {
      * @param countries the base countries using the algorithm, the defining one first
      */
     private static void register(Map<Country, Function<IbanRegistry, NationalCheckDigitCalculator>> factories,
-        BiFunction<NcdCalculatorBase, char[], char[]> algorithm, Country... countries) {
+            BiFunction<NcdCalculatorBase, char[], char[]> algorithm, Country... countries) {
         String name = countries[0].getCode();
         register(factories, countryData -> new AlgorithmNcdCalculator(countryData, name, algorithm), countries);
     }
@@ -355,7 +355,7 @@ final class NationalCheckDigitCalculators {
      */
     static char[] es(NcdCalculatorBase c, char[] iban) {
         // DC[0]: bank (4) + branch (4), weight offset 2 simulates "00" prefix
-        int firstDigit  = calculateMod11Spanish(iban, BBAN_START, 8, 2);
+        int firstDigit = calculateMod11Spanish(iban, BBAN_START, 8, 2);
         // DC[1]: account number (10 digits) after the NCD field
         int secondDigit = calculateMod11Spanish(iban, c.ncdComponent.getEndIndex(), 10, 0);
         return twoDigits(firstDigit * 10 + secondDigit);
@@ -590,7 +590,7 @@ final class NationalCheckDigitCalculators {
      */
     static char[] it(NcdCalculatorBase c, char[] iban) {
         int cinIndex = c.ncdComponent.getBeginIndex();
-        int bbanEnd  = c.countryData.getIbanLength();
+        int bbanEnd = c.countryData.getIbanLength();
         int sum = 0;
         for (int i = cinIndex + 1; i < bbanEnd; i++) {
             char ch = iban[i];
@@ -628,7 +628,7 @@ final class NationalCheckDigitCalculators {
             sum += (iban[BBAN_START + i] - '0') * NO_WEIGHTS[i];
         }
         int remainder = sum % 11;
-        int result    = (remainder == 0) ? 0 : (11 - remainder);
+        int result = (remainder == 0) ? 0 : (11 - remainder);
         return result == 10 ? null : oneDigit(result);
     }
 
@@ -651,10 +651,10 @@ final class NationalCheckDigitCalculators {
     abstract static class NcdCalculatorBase implements NationalCheckDigitCalculator {
 
         /** Country-specific registry data, i.e. the enum entry in {@link IbanRegistry} passed at construction time. */
-        final IbanRegistry            countryData;
+        final IbanRegistry countryData;
 
         /** The National Check Digit (NCD) component within the IBAN. */
-        final IbanComponent           ncdComponent;
+        final IbanComponent ncdComponent;
 
         /**
          * Creates the calculator for the given country.

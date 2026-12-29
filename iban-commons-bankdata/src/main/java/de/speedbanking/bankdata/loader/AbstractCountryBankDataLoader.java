@@ -165,7 +165,7 @@ public abstract class AbstractCountryBankDataLoader<C extends Enum<C> & ColumnDe
      * @throws BankDataParseException if {@code fields} is too short
      */
     protected final void requireMinColumns(List<String> fields, int rowNumber, String sourceLabel, String separatorDescription)
-        throws BankDataParseException {
+            throws BankDataParseException {
         if (fields.size() < columns.getMinColumnCount()) {
             throw new BankDataParseException(String.format("Malformed %s row %s: expected at least %s %s-separated fields, got %s",
                 sourceLabel, rowNumber, columns.getMinColumnCount(), separatorDescription, fields.size()));

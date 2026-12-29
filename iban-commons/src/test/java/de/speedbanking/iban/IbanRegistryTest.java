@@ -417,12 +417,12 @@ final class IbanRegistryTest {
 
         assertThat(contact)
             .isNotNull()
-            .returns("Swift",     IbanRegistry.ContactData::getOrganisation)
+            .returns("Swift", IbanRegistry.ContactData::getOrganisation)
             .returns("Standards", IbanRegistry.ContactData::getDepartment)
-            .returns("Street",    IbanRegistry.ContactData::getStreetAddress)
-            .returns("City",      IbanRegistry.ContactData::getCityPostcode)
-            .returns("Email",     IbanRegistry.ContactData::getDepartmentGenericEmail)
-            .returns("Tel",       IbanRegistry.ContactData::getDepartmentTel);
+            .returns("Street", IbanRegistry.ContactData::getStreetAddress)
+            .returns("City", IbanRegistry.ContactData::getCityPostcode)
+            .returns("Email", IbanRegistry.ContactData::getDepartmentGenericEmail)
+            .returns("Tel", IbanRegistry.ContactData::getDepartmentTel);
     }
 
     @DisplayName("Should satisfy equals and hashCode for ContactData")
@@ -450,11 +450,11 @@ final class IbanRegistryTest {
 
         // test for each field being different to trigger 'false' result for each && branch
         assertThat(base).isNotEqualTo(IbanRegistry.ContactData.of("Diff", "Dept", "Street", "City", "Mail", "Tel"))
-                        .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Diff", "Street", "City", "Mail", "Tel"))
-                        .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Diff", "City", "Mail", "Tel"))
-                        .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Street", "Diff", "Mail", "Tel"))
-                        .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Street", "City", "Diff", "Tel"))
-                        .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Street", "City", "Mail", "Diff"));
+            .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Diff", "Street", "City", "Mail", "Tel"))
+            .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Diff", "City", "Mail", "Tel"))
+            .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Street", "Diff", "Mail", "Tel"))
+            .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Street", "City", "Diff", "Tel"))
+            .isNotEqualTo(IbanRegistry.ContactData.of("Org", "Dept", "Street", "City", "Mail", "Diff"));
 
         // test with null values to cover Objects.equals null-handling
         IbanRegistry.ContactData withNulls = IbanRegistry.ContactData.of(null, null, null, null, null, null);
@@ -470,7 +470,7 @@ final class IbanRegistryTest {
         // checking the pattern: getClass().getSimpleName() + [fields]
         assertThat(contact).hasToString(
             "ContactData[organisation=Org, department=Dept, streetAddress=null, "
-            + "cityPostcode=null, departmentGenericEmail=null, departmentTel=null]");
+                + "cityPostcode=null, departmentGenericEmail=null, departmentTel=null]");
     }
 
     @DisplayName("Should correctly evaluate isEmpty for ContactData")

@@ -118,11 +118,11 @@ public final class TestUtil {
         int prefixPos = pos - 2;
         byte[] result = new byte[stream.length - oldBytes.length + newBytes.length];
         System.arraycopy(stream, 0, result, 0, prefixPos);
-        result[prefixPos]     = (byte) ((newBytes.length >>> 8) & 0xFF);
-        result[prefixPos + 1] = (byte)  (newBytes.length        & 0xFF);
+        result[prefixPos] = (byte) ((newBytes.length >>> 8) & 0xFF);
+        result[prefixPos + 1] = (byte) (newBytes.length & 0xFF);
         System.arraycopy(newBytes, 0, result, prefixPos + 2, newBytes.length);
         System.arraycopy(stream, pos + oldBytes.length, result, prefixPos + 2 + newBytes.length,
-                         stream.length - pos - oldBytes.length);
+            stream.length - pos - oldBytes.length);
         return result;
     }
 
@@ -226,17 +226,17 @@ public final class TestUtil {
         //      [2 bytes]  UTF-8 string length prefix (big-endian short)
         //      [n bytes]  UTF-8 string content
         int originalUtfLen = ((templateBytes[payloadStart + 8] & 0xFF) << 8)
-                           |  (templateBytes[payloadStart + 9] & 0xFF);
+            | (templateBytes[payloadStart + 9] & 0xFF);
         int originalPayloadLen = 8 + 2 + originalUtfLen;
-        int trailerStart      = payloadStart + originalPayloadLen;
+        int trailerStart = payloadStart + originalPayloadLen;
 
         // 6. Splice: header (with patched block-length byte) | new payload | original trailer
         byte[] result = new byte[payloadStart + newPayload.length + templateBytes.length - trailerStart];
-        System.arraycopy(templateBytes, 0,            result, 0,           payloadStart);
+        System.arraycopy(templateBytes, 0, result, 0, payloadStart);
         result[blockHeaderPos + 1] = (byte) newBlockLen; // patch block length
-        System.arraycopy(newPayload,    0,            result, payloadStart, newPayload.length);
+        System.arraycopy(newPayload, 0, result, payloadStart, newPayload.length);
         System.arraycopy(templateBytes, trailerStart, result, payloadStart + newPayload.length,
-                         templateBytes.length - trailerStart);
+            templateBytes.length - trailerStart);
         return result;
     }
 

@@ -63,10 +63,10 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class RandomBic {
 
     /** Source characters for the Bank Code (positions 1-4): uppercase letters only. */
-    private static final String          LETTERS       = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     /** Source characters for the Location Code and Branch Code: uppercase letters and digits. */
-    private static final String          ALPHANUMERIC  = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final String ALPHANUMERIC = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     /** Cached array of all assigned ISO 3166-1 Alpha-2 codes to avoid repeated {@code values()} allocations. */
     private static final Country[] ALL_COUNTRIES = Country.values();

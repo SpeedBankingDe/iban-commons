@@ -50,28 +50,28 @@ import java.util.Optional;
  */
 public final class Bic implements Serializable, CharSequence, Comparable<Bic> {
 
-    private static final long         serialVersionUID    = 42L;
+    private static final long serialVersionUID = 42L;
 
     /** The mandatory {@code "XXX"} suffix appended to a BIC-8 to form a BIC-11. */
-    public static final String        HEAD_OFFICE_SUFFIX  = "XXX";
+    public static final String HEAD_OFFICE_SUFFIX = "XXX";
 
     /** The fixed length of a BIC without branch code. */
-    public static final int           BIC8_LENGTH         = 8;
+    public static final int BIC8_LENGTH = 8;
 
     /** The fixed length of a BIC with branch code. */
-    public static final int           BIC11_LENGTH        = BIC8_LENGTH + HEAD_OFFICE_SUFFIX.length();
+    public static final int BIC11_LENGTH = BIC8_LENGTH + HEAD_OFFICE_SUFFIX.length();
 
     /** Start index of the Institution Code (Bank Code) within a BIC string ({@value}). */
-    public static final int           BANK_CODE_START     = 0;
+    public static final int BANK_CODE_START = 0;
 
     /** Start index of the Country Code within a BIC string ({@value}). */
-    public static final int           COUNTRY_CODE_START  = 4;
+    public static final int COUNTRY_CODE_START = 4;
 
     /** Start index of the Location Code within a BIC string ({@value}). */
-    public static final int           LOCATION_CODE_START = 6;
+    public static final int LOCATION_CODE_START = 6;
 
     /** Start index of the Branch Code within a BIC-11 string ({@value}). */
-    public static final int           BRANCH_CODE_START   = 8;
+    public static final int BRANCH_CODE_START = 8;
 
     /**
      * The normalized BIC-8 string - the single source of truth for this instance.
@@ -79,15 +79,15 @@ public final class Bic implements Serializable, CharSequence, Comparable<Bic> {
      * All other string representations and component extractions are derived from
      * this field on demand.
      */
-    private final String              bic8;
+    private final String bic8;
 
     /** {@code true} if the object represents a BIC-8. */
-    private final boolean             isBic8;
+    private final boolean isBic8;
 
     /**
      * The normalized BIC-11 string.
      */
-    private final String              bic11;
+    private final String bic11;
 
     // lazily derived strings - transient so they are re-derived after deserialization
     private transient volatile String bankCode;
@@ -97,7 +97,7 @@ public final class Bic implements Serializable, CharSequence, Comparable<Bic> {
     /**
      * Branch code, only present on BIC-11, {@code null} for BIC-8.
      */
-    private final String              branchCode;
+    private final String branchCode;
 
     /**
      * Package-private constructor.
@@ -592,10 +592,10 @@ public final class Bic implements Serializable, CharSequence, Comparable<Bic> {
         private static final long serialVersionUID = 1L;
 
         /** The single supported stream format version. */
-        private static final long STREAM_VERSION   = 1L;
+        private static final long STREAM_VERSION = 1L;
 
         /** The normalized BIC string carried across the serialization boundary. */
-        private String            value;
+        private String value;
 
         /** No-arg constructor required by Java serialization. */
         Memento() {

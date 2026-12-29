@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 @SuppressWarnings({"checkstyle:MethodName", "PMD.LinguisticNaming"})
 final class IbanValidationResultTest {
 
-    private static final String         VALID_IBAN     = "ES9121000418450200051332";
-    private static final IbanRegistry   VALID_COUNTRY  = IbanRegistry.ES;
+    private static final String       VALID_IBAN    = "ES9121000418450200051332";
+    private static final IbanRegistry VALID_COUNTRY = IbanRegistry.ES;
 
     @DisplayName("Should correctly create a valid result")
     @Test

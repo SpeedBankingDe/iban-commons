@@ -38,12 +38,12 @@ public enum Continent {
     /**
      * The code of this continent.
      */
-    private final String                             code;
+    private final String code;
 
     /**
      * The name of this continent.
      */
-    private final String                             continentName;
+    private final String continentName;
 
     Continent(String code, String continentName) {
         this.code = code;

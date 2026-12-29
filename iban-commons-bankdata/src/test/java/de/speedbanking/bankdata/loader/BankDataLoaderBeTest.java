@@ -68,48 +68,48 @@ final class BankDataLoaderBeTest {
     private static byte[] buildSampleXlsx() throws IOException {
         String sharedStringsXml =
             "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-            + "<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"18\" uniqueCount=\"18\">"
-            + "<si><t>Version 01/09/2026</t></si>" // 0 (title row)
-            + "<si><t>Code</t></si>"          // 1
-            + "<si><t>Biccode</t></si>"       // 2
-            + "<si><t>Name Dutch</t></si>"    // 3
-            + "<si><t>Name French</t></si>"   // 4
-            + "<si><t>Name German</t></si>"   // 5
-            + "<si><t>Name English</t></si>"  // 6
-            + "<si><t>GEBA BEBB XXX</t></si>" // 7 (BIC with embedded spaces, as published)
-            + "<si><t>Musterbank Brussel NV</t></si>"   // 8 (Dutch)
-            + "<si><t>Musterbank Brussels NV</t></si>"  // 9 (English)
-            + "<si><t>GKCCBEBBXXX</t></si>"   // 10
-            + "<si><t>Musterbank Gent NV</t></si>"      // 11 (Dutch, no English)
-            + "<si><t>VRIJ</t></si>"          // 12 ("free"/unassigned placeholder, not a real BIC)
-            + "<si><t>CPHB BE 75</t></si>"    // 13 (BIC with embedded spaces)
-            + "<si><t>Banque CPH</t></si>"    // 14 (French only, no Dutch/English)
-            + "</sst>";
+                + "<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"18\" uniqueCount=\"18\">"
+                + "<si><t>Version 01/09/2026</t></si>" // 0 (title row)
+                + "<si><t>Code</t></si>"          // 1
+                + "<si><t>Biccode</t></si>"       // 2
+                + "<si><t>Name Dutch</t></si>"    // 3
+                + "<si><t>Name French</t></si>"   // 4
+                + "<si><t>Name German</t></si>"   // 5
+                + "<si><t>Name English</t></si>"  // 6
+                + "<si><t>GEBA BEBB XXX</t></si>" // 7 (BIC with embedded spaces, as published)
+                + "<si><t>Musterbank Brussel NV</t></si>"   // 8 (Dutch)
+                + "<si><t>Musterbank Brussels NV</t></si>"  // 9 (English)
+                + "<si><t>GKCCBEBBXXX</t></si>"   // 10
+                + "<si><t>Musterbank Gent NV</t></si>"      // 11 (Dutch, no English)
+                + "<si><t>VRIJ</t></si>"          // 12 ("free"/unassigned placeholder, not a real BIC)
+                + "<si><t>CPHB BE 75</t></si>"    // 13 (BIC with embedded spaces)
+                + "<si><t>Banque CPH</t></si>"    // 14 (French only, no Dutch/English)
+                + "</sst>";
 
         String sheetXml =
             "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-            + "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData>"
-            + "<row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row>"
-            + "<row r=\"2\">"
-            + "<c r=\"A2\" t=\"s\"><v>1</v></c><c r=\"B2\" t=\"s\"><v>2</v></c><c r=\"C2\" t=\"s\"><v>3</v></c>"
-            + "<c r=\"D2\" t=\"s\"><v>4</v></c><c r=\"E2\" t=\"s\"><v>5</v></c><c r=\"F2\" t=\"s\"><v>6</v></c>"
-            + "</row>"
-            + "<row r=\"3\">"
-            + "<c r=\"A3\"><v>001</v></c><c r=\"B3\" t=\"s\"><v>7</v></c><c r=\"C3\" t=\"s\"><v>8</v></c>"
-            + "<c r=\"F3\" t=\"s\"><v>9</v></c>"
-            + "</row>"
-            + "<row r=\"4\">"
-            + "<c r=\"A4\"><v>068</v></c><c r=\"B4\" t=\"s\"><v>10</v></c><c r=\"C4\" t=\"s\"><v>11</v></c>"
-            + "</row>"
-            + "<row r=\"5\">"
-            + "<c r=\"A5\"><v>171</v></c><c r=\"B5\" t=\"s\"><v>13</v></c><c r=\"D5\" t=\"s\"><v>14</v></c>"
-            + "</row>"
-            + "<row r=\"6\">"
-            + "<c r=\"A6\"><v>999</v></c><c r=\"B6\" t=\"s\"><v>12</v></c><c r=\"C6\" t=\"s\"><v>12</v></c>"
-            + "</row>"
-            + "<row r=\"8\"><c r=\"B8\" t=\"s\"><v>10</v></c></row>" // row 7 missing, row 8 without a code
-            + "<row r=\"9\"><c r=\"A9\"><v>998</v></c><c r=\"B9\" t=\"s\"><v>10</v></c></row>" // no name at all
-            + "</sheetData></worksheet>";
+                + "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData>"
+                + "<row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row>"
+                + "<row r=\"2\">"
+                + "<c r=\"A2\" t=\"s\"><v>1</v></c><c r=\"B2\" t=\"s\"><v>2</v></c><c r=\"C2\" t=\"s\"><v>3</v></c>"
+                + "<c r=\"D2\" t=\"s\"><v>4</v></c><c r=\"E2\" t=\"s\"><v>5</v></c><c r=\"F2\" t=\"s\"><v>6</v></c>"
+                + "</row>"
+                + "<row r=\"3\">"
+                + "<c r=\"A3\"><v>001</v></c><c r=\"B3\" t=\"s\"><v>7</v></c><c r=\"C3\" t=\"s\"><v>8</v></c>"
+                + "<c r=\"F3\" t=\"s\"><v>9</v></c>"
+                + "</row>"
+                + "<row r=\"4\">"
+                + "<c r=\"A4\"><v>068</v></c><c r=\"B4\" t=\"s\"><v>10</v></c><c r=\"C4\" t=\"s\"><v>11</v></c>"
+                + "</row>"
+                + "<row r=\"5\">"
+                + "<c r=\"A5\"><v>171</v></c><c r=\"B5\" t=\"s\"><v>13</v></c><c r=\"D5\" t=\"s\"><v>14</v></c>"
+                + "</row>"
+                + "<row r=\"6\">"
+                + "<c r=\"A6\"><v>999</v></c><c r=\"B6\" t=\"s\"><v>12</v></c><c r=\"C6\" t=\"s\"><v>12</v></c>"
+                + "</row>"
+                + "<row r=\"8\"><c r=\"B8\" t=\"s\"><v>10</v></c></row>" // row 7 missing, row 8 without a code
+                + "<row r=\"9\"><c r=\"A9\"><v>998</v></c><c r=\"B9\" t=\"s\"><v>10</v></c></row>" // no name at all
+                + "</sheetData></worksheet>";
 
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         try (ZipOutputStream zip = new ZipOutputStream(buffer)) {

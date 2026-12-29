@@ -269,4 +269,3 @@ final class CurrencyTest {
     }
 
 }
-

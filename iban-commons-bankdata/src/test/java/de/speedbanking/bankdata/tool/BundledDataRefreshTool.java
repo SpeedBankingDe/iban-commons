@@ -230,9 +230,9 @@ public final class BundledDataRefreshTool {
         private final long     recordsWithoutBic;
 
         RefreshResult(int recordCount, int rawByteCount, Duration elapsed, long recordsWithoutBic) {
-            this.recordCount       = recordCount;
-            this.rawByteCount      = rawByteCount;
-            this.elapsed           = elapsed;
+            this.recordCount = recordCount;
+            this.rawByteCount = rawByteCount;
+            this.elapsed = elapsed;
             this.recordsWithoutBic = recordsWithoutBic;
         }
 

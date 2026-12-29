@@ -61,7 +61,7 @@ public final class MinimalXlsxReader {
     private static final String SHEET1_ENTRY         = "xl/worksheets/sheet1.xml";
 
     /** Beyond this many leading column letters, a spreadsheet column index would already overflow {@code int}. */
-    private static final int    MAX_COLUMN_LETTERS   = 7;
+    private static final int MAX_COLUMN_LETTERS = 7;
 
     private MinimalXlsxReader() {
         throw UtilityClasses.cannotInstantiate(getClass());

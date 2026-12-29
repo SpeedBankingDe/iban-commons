@@ -500,7 +500,7 @@ final class IbanBuilderTest {
         assertThatIbanString(iban.toString()).isValid();
         assertThat(builder.toString())
             .startsWith("NationalCodeIbanBuilderWithBranchCode")
-            .contains(NATIONAL_CODE.getLabel()  + '=' + nationalCode);
+            .contains(NATIONAL_CODE.getLabel() + '=' + nationalCode);
     }
 
     @DisplayName("IdentificationNumberIbanBuilder: builds valid Icelandic IBAN")

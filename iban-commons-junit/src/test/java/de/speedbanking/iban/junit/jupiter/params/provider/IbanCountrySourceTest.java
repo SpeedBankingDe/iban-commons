@@ -114,15 +114,15 @@ final class IbanCountrySourceTest {
     }
 
     @IbanCountrySource(includeCountries = {IbanRegistry.DE, IbanRegistry.AT, IbanRegistry.CH},
-                       excludeCountries = {IbanRegistry.CH})
+        excludeCountries = {IbanRegistry.CH})
     private @interface IbanCountrySourceIncludeDeAtChExcludeCh {}
 
     @ParameterizedTest
     @IbanCountrySource(includeCountries = {IbanRegistry.DE, IbanRegistry.AT, IbanRegistry.CH},
-                       excludeCountries = {IbanRegistry.CH})
+        excludeCountries = {IbanRegistry.CH})
     void includeAndExclude_combined_excludedEntryAbsent(String countryCode, String countryName) {
         assertThat(countryCode).isIn("DE", "AT")
-                               .isNotEqualTo("CH");
+            .isNotEqualTo("CH");
     }
 
     @Test
@@ -162,7 +162,7 @@ final class IbanCountrySourceTest {
         // Create a minimal ExtensionContext whose element has no @IbanCountrySource
         ExtensionContext ctx = mock();
         when(ctx.getElement()).thenReturn(Optional.of(
-                IbanCountrySourceTest.class.getDeclaredMethod("provider_missingAnnotation_throwsIllegalStateException")));
+            IbanCountrySourceTest.class.getDeclaredMethod("provider_missingAnnotation_throwsIllegalStateException")));
 
         assertThatIllegalStateException()
             .isThrownBy(() -> provider.provideArguments(null, ctx))

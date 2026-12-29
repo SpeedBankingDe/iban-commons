@@ -20,10 +20,11 @@ import java.util.logging.Logger;
 @SuppressWarnings("checkstyle:MethodName")
 final class NaiveLoggerTest {
 
-    private final NaiveLogger logger = NaiveLogger.of(NaiveLoggerTest.class);
-    private final Logger      delegate = Logger.getLogger(NaiveLoggerTest.class.getName());
+    private final NaiveLogger     logger    = NaiveLogger.of(NaiveLoggerTest.class);
+    private final Logger          delegate  = Logger.getLogger(NaiveLoggerTest.class.getName());
     private final List<LogRecord> published = new ArrayList<>();
-    private final Handler     capturingHandler = new Handler() {
+
+    private final Handler capturingHandler = new Handler() {
         @Override
         public void publish(LogRecord logRecord) {
             published.add(logRecord);

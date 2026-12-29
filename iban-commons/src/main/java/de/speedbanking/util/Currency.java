@@ -46,6 +46,7 @@ package de.speedbanking.util;
  */
 public enum Currency {
 
+    // @formatter:off - constants are aligned in columns
     // -------------------------------------------------------------------------
     // A
     // -------------------------------------------------------------------------
@@ -482,6 +483,7 @@ public enum Currency {
     ZMW("Zambian Kwacha",                       967),
     /** Zimbabwean Gold - Zimbabwe */
     ZWG("Zimbabwean Gold",                      932);
+    // @formatter:on
 
     // -------------------------------------------------------------------------
 
@@ -489,11 +491,11 @@ public enum Currency {
     private final String currencyName;
 
     /** The ISO 4217 three-digit numeric currency code. */
-    private final int    numericCode;
+    private final int numericCode;
 
     Currency(String currencyName, int numericCode) {
         this.currencyName = currencyName;
-        this.numericCode  = numericCode;
+        this.numericCode = numericCode;
     }
 
     /**

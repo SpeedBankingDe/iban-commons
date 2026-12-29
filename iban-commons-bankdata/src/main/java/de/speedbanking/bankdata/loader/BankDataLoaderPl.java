@@ -63,11 +63,11 @@ import java.util.Map;
 public final class BankDataLoaderPl extends AbstractCountryBankDataLoader<BankDataLoaderPl.Column> {
 
     /** Default remote source URI for the Polish NBP bank registry (TXT export). */
-    public static final URI     DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("PL");
+    public static final URI DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("PL");
 
-    private static final char   FIELD_SEPARATOR    = '\t'; // NBP uses tab-separated fields in TXT
+    private static final char FIELD_SEPARATOR = '\t'; // NBP uses tab-separated fields in TXT
 
-    private static final Charset CP852              = Charset.forName("CP852");
+    private static final Charset CP852 = Charset.forName("CP852");
 
     enum Column implements ColumnDefinition {
 

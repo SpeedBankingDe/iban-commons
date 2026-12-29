@@ -40,26 +40,26 @@ public final class BankData implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private final String      countryCode;
-    private final String      bankCode;
-    private final String      branchCode;
-    private final Bic         bic;
-    private final String      bankName;
-    private final String      postalCode;
-    private final String      city;
-    private final String      checkDigitMethod;
-    private final String      sourceVersion;
+    private final String countryCode;
+    private final String bankCode;
+    private final String branchCode;
+    private final Bic    bic;
+    private final String bankName;
+    private final String postalCode;
+    private final String city;
+    private final String checkDigitMethod;
+    private final String sourceVersion;
 
     private BankData(Builder builder) {
-        this.countryCode      = builder.countryCode;
-        this.bankCode         = builder.bankCode;
-        this.branchCode       = builder.branchCode;
-        this.bic              = builder.bic;
-        this.bankName         = builder.bankName;
-        this.postalCode       = builder.postalCode;
-        this.city             = builder.city;
+        this.countryCode = builder.countryCode;
+        this.bankCode = builder.bankCode;
+        this.branchCode = builder.branchCode;
+        this.bic = builder.bic;
+        this.bankName = builder.bankName;
+        this.postalCode = builder.postalCode;
+        this.city = builder.city;
         this.checkDigitMethod = builder.checkDigitMethod;
-        this.sourceVersion    = builder.sourceVersion;
+        this.sourceVersion = builder.sourceVersion;
     }
 
     /**
@@ -77,7 +77,7 @@ public final class BankData implements Serializable {
      */
     @SuppressWarnings("java:S107")
     public BankData(String countryCode, String bankCode, String branchCode, Bic bic, String bankName,
-                    String postalCode, String city, String sourceVersion) {
+            String postalCode, String city, String sourceVersion) {
         this(builder(countryCode, bankCode, bankName, sourceVersion)
             .branchCode(branchCode)
             .bic(bic)
@@ -97,7 +97,7 @@ public final class BankData implements Serializable {
      * @param sourceVersion an identifier for the data source's version/vintage; must not be {@code null}
      */
     public BankData(String countryCode, String bankCode, Bic bic, String bankName,
-                    String postalCode, String city, String sourceVersion) {
+            String postalCode, String city, String sourceVersion) {
         this(countryCode, bankCode, null, bic, bankName, postalCode, city, sourceVersion);
     }
 
@@ -342,9 +342,9 @@ public final class BankData implements Serializable {
         private String       checkDigitMethod;
 
         private Builder(String countryCode, String bankCode, String bankName, String sourceVersion) {
-            this.countryCode   = requireNonNull(countryCode, "countryCode must not be null");
-            this.bankCode      = requireNonNull(bankCode, "bankCode must not be null");
-            this.bankName      = requireNonNull(bankName, "bankName must not be null");
+            this.countryCode = requireNonNull(countryCode, "countryCode must not be null");
+            this.bankCode = requireNonNull(bankCode, "bankCode must not be null");
+            this.bankName = requireNonNull(bankName, "bankName must not be null");
             this.sourceVersion = requireNonNull(sourceVersion, "sourceVersion must not be null");
         }
 

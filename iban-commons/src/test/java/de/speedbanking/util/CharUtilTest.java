@@ -120,7 +120,7 @@ final class CharUtilTest {
     @Test
     void isAllUpperCase_onlyUpperCase_returnsTrue() {
         char[] arr = {'A', 'B', 'c', 'D', 'E'};
-        assertThat(CharUtil.isAllUpperCase(new char[]{'A', 'B', 'C'}, 0, 3)).isTrue();
+        assertThat(CharUtil.isAllUpperCase(new char[] {'A', 'B', 'C'}, 0, 3)).isTrue();
         assertThat(CharUtil.isAllUpperCase(arr, 0, 2)).isTrue(); // 'A', 'B'
         assertThat(CharUtil.isAllUpperCase(arr, 2, 2)).isTrue(); // Empty range
     }
@@ -167,7 +167,7 @@ final class CharUtilTest {
         char[] arr = {'1', 'A', '5', 'Z'};
         assertThat(CharUtil.isAllDigitOrUpperCase(arr, 0, arr.length)).isTrue();
         // sub-range
-        assertThat(CharUtil.isAllDigitOrUpperCase(new char[]{'1', 'a', 'Z'}, 0, 1)).isTrue(); // Only '1'
+        assertThat(CharUtil.isAllDigitOrUpperCase(new char[] {'1', 'a', 'Z'}, 0, 1)).isTrue(); // Only '1'
         assertThat(CharUtil.isAllDigitOrUpperCase(arr, 1, 4)).isTrue(); // 'A', '5', 'Z'
         assertThat(CharUtil.isAllDigitOrUpperCase(arr, 2, 2)).isTrue(); // Empty range
     }
@@ -212,7 +212,7 @@ final class CharUtilTest {
         char[] result = CharUtil.toCharArray(cs);
 
         assertThat(result).containsExactly(expected)
-                          .isNotSameAs(expected);
+            .isNotSameAs(expected);
     }
 
     @Test
@@ -261,4 +261,3 @@ final class CharUtilTest {
     }
 
 }
-

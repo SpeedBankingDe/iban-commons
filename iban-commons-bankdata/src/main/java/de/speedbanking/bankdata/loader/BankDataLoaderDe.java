@@ -74,12 +74,12 @@ public final class BankDataLoaderDe extends AbstractCountryBankDataLoader<BankDa
      *
      * @see <a href="https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/serviceangebot/bankleitzahlen/download-bankleitzahlen-602592">Bundesbank Bankleitzahlen download page</a>
      */
-    public static final URI     DEFAULT_SOURCE_URI              = BankDataLoaderDefaults.sourceUri("DE");
+    public static final URI DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("DE");
 
     /** The CSV filename is stable even though the blob ID/hash before it isn't. */
-    private static final Pattern CSV_LINK_PATTERN               = Pattern.compile("href=\"([^\"]*blz-aktuell-csv-data\\.csv)\"");
+    private static final Pattern CSV_LINK_PATTERN = Pattern.compile("href=\"([^\"]*blz-aktuell-csv-data\\.csv)\"");
 
-    private static final char   FIELD_SEPARATOR                 = ';';
+    private static final char FIELD_SEPARATOR = ';';
 
     private static final String MERKMAL_HAUPTSTELLE             = "1";
     private static final String AENDERUNGSKENNZEICHEN_GELOESCHT = "D";

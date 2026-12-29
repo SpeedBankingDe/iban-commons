@@ -50,8 +50,8 @@ public final class CheckDigitResult {
      */
     public static final CheckDigitResult NOT_CHECKED = new CheckDigitResult(true, false);
 
-    private final boolean                 validFlag;
-    private final boolean                 checked;
+    private final boolean validFlag;
+    private final boolean checked;
 
     private CheckDigitResult(boolean valid, boolean checked) {
         this.validFlag = valid;

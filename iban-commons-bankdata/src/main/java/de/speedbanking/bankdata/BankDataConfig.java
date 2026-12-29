@@ -72,31 +72,31 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class BankDataConfig {
 
     /** System property pointing at an external properties file overriding any setting below. */
-    public static final String                  CONFIG_FILE_SYSTEM_PROPERTY = "de.speedbanking.bankdata.configFile";
+    public static final String CONFIG_FILE_SYSTEM_PROPERTY = "de.speedbanking.bankdata.configFile";
 
     /** Environment variable pointing at an external properties file overriding any setting below. */
-    public static final String                  CONFIG_FILE_ENV_VARIABLE    = "IBAN_COMMONS_BANKDATA_CONFIG_FILE";
+    public static final String CONFIG_FILE_ENV_VARIABLE = "IBAN_COMMONS_BANKDATA_CONFIG_FILE";
 
-    public static final String                  BUNDLED_RESOURCE_PATH       = "/bankdata/_bankdata.properties";
+    public static final String BUNDLED_RESOURCE_PATH = "/bankdata/_bankdata.properties";
 
-    private static final String                 KEY_CACHE_DIR               = "cacheDir";
-    private static final String                 KEY_DISABLE_NETWORK         = "disableNetwork";
-    private static final String                 KEY_STALE_THRESHOLD         = "staleThreshold";
-    private static final String                 KEY_CONNECT_TIMEOUT         = "connectTimeout";
-    private static final String                 KEY_READ_TIMEOUT            = "readTimeout";
-    private static final String                 LOADER_URL_KEY_PREFIX       = "loader.";
-    private static final String                 LOADER_URL_KEY_SUFFIX       = ".url";
-    private static final String                 CASING_KEY_PREFIX           = "casing.";
-    private static final String                 CASING_KEY_SUFFIX           = ".enabled";
+    private static final String KEY_CACHE_DIR         = "cacheDir";
+    private static final String KEY_DISABLE_NETWORK   = "disableNetwork";
+    private static final String KEY_STALE_THRESHOLD   = "staleThreshold";
+    private static final String KEY_CONNECT_TIMEOUT   = "connectTimeout";
+    private static final String KEY_READ_TIMEOUT      = "readTimeout";
+    private static final String LOADER_URL_KEY_PREFIX = "loader.";
+    private static final String LOADER_URL_KEY_SUFFIX = ".url";
+    private static final String CASING_KEY_PREFIX     = "casing.";
+    private static final String CASING_KEY_SUFFIX     = ".enabled";
 
-    private static final NaiveLogger            LOGGER                      = NaiveLogger.of(BankDataConfig.class);
+    private static final NaiveLogger LOGGER = NaiveLogger.of(BankDataConfig.class);
 
     /**
      * The bundled classpath resource is the single source of truth for every hardcoded default
      * below (except {@code cacheDir}, which has no fixed default and is therefore absent from it);
      * a Java literal is only consulted if that resource is somehow missing the key.
      */
-    private static final ExternalProperties      BUNDLED_DEFAULTS                = ExternalProperties.loadBundled();
+    private static final ExternalProperties BUNDLED_DEFAULTS = ExternalProperties.loadBundled();
 
     /**
      * The lowest {@code staleThreshold} this configuration accepts, matching the fixed backoff
@@ -105,7 +105,7 @@ public final class BankDataConfig {
      * "data is fine" staleness check fire more often than the failure path's own cooldown,
      * defeating its purpose of not hammering an upstream source.
      */
-    private static final Duration                MIN_STALE_THRESHOLD             = Duration.ofHours(6);
+    private static final Duration MIN_STALE_THRESHOLD = Duration.ofHours(6);
 
     /**
      * The highest {@code connectTimeout}/{@code readTimeout} this configuration accepts.
@@ -117,34 +117,34 @@ public final class BankDataConfig {
      * from a single misconfigured value. Validating here instead catches it immediately, at
      * configuration time, with a message that names the actual problem.
      */
-    private static final Duration                MAX_TIMEOUT                     = Duration.ofMillis(Integer.MAX_VALUE);
+    private static final Duration MAX_TIMEOUT = Duration.ofMillis(Integer.MAX_VALUE);
 
-    private static final Duration                DEFAULT_STALE_THRESHOLD         = BUNDLED_DEFAULTS.getDuration(KEY_STALE_THRESHOLD)
+    private static final Duration DEFAULT_STALE_THRESHOLD  = BUNDLED_DEFAULTS.getDuration(KEY_STALE_THRESHOLD)
         .orElseGet(() -> Duration.ofDays(90));
-    private static final Duration                DEFAULT_CONNECT_TIMEOUT         = BUNDLED_DEFAULTS.getDuration(KEY_CONNECT_TIMEOUT)
+    private static final Duration DEFAULT_CONNECT_TIMEOUT  = BUNDLED_DEFAULTS.getDuration(KEY_CONNECT_TIMEOUT)
         .orElseGet(() -> Duration.ofSeconds(5));
-    private static final Duration                DEFAULT_READ_TIMEOUT            = BUNDLED_DEFAULTS.getDuration(KEY_READ_TIMEOUT)
+    private static final Duration DEFAULT_READ_TIMEOUT     = BUNDLED_DEFAULTS.getDuration(KEY_READ_TIMEOUT)
         .orElseGet(() -> Duration.ofSeconds(30));
-    private static final boolean                 DEFAULT_NETWORK_DISABLED        = BUNDLED_DEFAULTS.getBoolean(KEY_DISABLE_NETWORK)
+    private static final boolean  DEFAULT_NETWORK_DISABLED = BUNDLED_DEFAULTS.getBoolean(KEY_DISABLE_NETWORK)
         .orElse(false);
 
     /**
      * Default configuration.
      */
-    public static final BankDataConfig          DEFAULT                         = new BankDataConfig(new Builder());
+    public static final BankDataConfig DEFAULT = new BankDataConfig(new Builder());
 
-    private static final AtomicReference<State> STATE                           = new AtomicReference<>(
+    private static final AtomicReference<State> STATE = new AtomicReference<>(
         new State(DEFAULT, false));
 
     private static final AtomicReference<BankDataConfig> ACTIVE_CONFIG = new AtomicReference<>();
 
-    private final Path                          cacheDirectory;
-    private final Duration                      staleThreshold;
-    private final Duration                      connectTimeout;
-    private final Duration                      readTimeout;
-    private final boolean                       networkDisabled;
-    private final Map<String, URI>              sourceUriOverrides;
-    private final Map<String, Boolean>          displayCasingOverrides;
+    private final Path                 cacheDirectory;
+    private final Duration             staleThreshold;
+    private final Duration             connectTimeout;
+    private final Duration             readTimeout;
+    private final boolean              networkDisabled;
+    private final Map<String, URI>     sourceUriOverrides;
+    private final Map<String, Boolean> displayCasingOverrides;
 
     private BankDataConfig(Builder builder) {
         // re-read on every construction (rare: once for DEFAULT, once per configure()/build()
@@ -152,14 +152,14 @@ public final class BankDataConfig {
         // made before the next construction is honored - the same "no caching" contract the
         // previous system-property-only resolution already had
         ExternalProperties external = ExternalProperties.load();
-        this.cacheDirectory    = builder.cacheDirectory != null ? builder.cacheDirectory : resolveCacheDirectory(external);
-        this.staleThreshold    = builder.staleThreshold != null ? builder.staleThreshold
+        this.cacheDirectory = builder.cacheDirectory != null ? builder.cacheDirectory : resolveCacheDirectory(external);
+        this.staleThreshold = builder.staleThreshold != null ? builder.staleThreshold
             : resolveExternalStaleThreshold(external);
-        this.connectTimeout    = builder.connectTimeout != null ? builder.connectTimeout
+        this.connectTimeout = builder.connectTimeout != null ? builder.connectTimeout
             : resolveExternalTimeout(KEY_CONNECT_TIMEOUT, DEFAULT_CONNECT_TIMEOUT, external);
-        this.readTimeout       = builder.readTimeout != null ? builder.readTimeout
+        this.readTimeout = builder.readTimeout != null ? builder.readTimeout
             : resolveExternalTimeout(KEY_READ_TIMEOUT, DEFAULT_READ_TIMEOUT, external);
-        this.networkDisabled   = builder.networkDisabled != null ? builder.networkDisabled
+        this.networkDisabled = builder.networkDisabled != null ? builder.networkDisabled
             : external.getBoolean(KEY_DISABLE_NETWORK).orElse(DEFAULT_NETWORK_DISABLED);
         Map<String, URI> mergedOverrides = new HashMap<>(external.getSourceUriOverrides());
         mergedOverrides.putAll(builder.sourceUriOverrides);
@@ -335,8 +335,8 @@ public final class BankDataConfig {
         }
 
         cfg = STATE.updateAndGet(current -> current.frozen
-                ? current
-                : new State(current.config, true)).config;
+            ? current
+            : new State(current.config, true)).config;
         ACTIVE_CONFIG.set(cfg);
         return cfg;
     }
@@ -393,11 +393,11 @@ public final class BankDataConfig {
      */
     public static final class Builder {
 
-        private Path              cacheDirectory;
-        private Duration          staleThreshold;
-        private Duration          connectTimeout;
-        private Duration          readTimeout;
-        private Boolean           networkDisabled;
+        private Path                       cacheDirectory;
+        private Duration                   staleThreshold;
+        private Duration                   connectTimeout;
+        private Duration                   readTimeout;
+        private Boolean                    networkDisabled;
         private final Map<String, URI>     sourceUriOverrides     = new LinkedHashMap<>();
         private final Map<String, Boolean> displayCasingOverrides = new LinkedHashMap<>();
 

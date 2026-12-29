@@ -46,14 +46,14 @@ import java.util.Optional;
  */
 public final class GermanIban implements Serializable {
 
-    private static final long    serialVersionUID               = 1L;
+    private static final long serialVersionUID = 1L;
 
     /** Maven groupId and root package name alike. */
-    private static final String  SPEEDBANKING                   = "de.speedbanking";
-    private static final String  CHECK_DIGIT_MODULE_COORDINATES = SPEEDBANKING + ":iban-commons-de-checkdigit";
-    private static final String  CHECK_DIGIT_MODULE_CLASS       = SPEEDBANKING + ".checkdigit.de.GermanAccountCheckDigit";
+    private static final String SPEEDBANKING                   = "de.speedbanking";
+    private static final String CHECK_DIGIT_MODULE_COORDINATES = SPEEDBANKING + ":iban-commons-de-checkdigit";
+    private static final String CHECK_DIGIT_MODULE_CLASS       = SPEEDBANKING + ".checkdigit.de.GermanAccountCheckDigit";
 
-    private final Iban           iban;
+    private final Iban iban;
 
     /**
      * Creates a German IBAN from an IBAN already known to be German.

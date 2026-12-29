@@ -49,7 +49,7 @@ import java.lang.annotation.Target;
  */
 @Documented
 @Constraint(validatedBy = IbanConstraintValidator.class)
-@Target({ FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE })
+@Target({FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE})
 @Retention(RUNTIME)
 @Repeatable(ValidIban.List.class)
 public @interface ValidIban {
@@ -78,7 +78,7 @@ public @interface ValidIban {
      * Defines several {@link ValidIban} constraints on the same element.
      */
     @Documented
-    @Target({ FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE })
+    @Target({FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE})
     @Retention(RUNTIME)
     @interface List {
         /**

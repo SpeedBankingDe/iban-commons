@@ -43,9 +43,9 @@ final class IbanPlusKeyTest {
         "SC18SSCB11010000000000001497USD | SC | SSCB11   | 01    |    |  8"
     })
     void of_supportedCountry_extractsKey(
-                String ibanInput, String countryCode,
-                String bankCode, String branchCode,
-                String expectedNcd, int expectedIbanPlusLen) {
+            String ibanInput, String countryCode,
+            String bankCode, String branchCode,
+            String expectedNcd, int expectedIbanPlusLen) {
         String actualKey = IbanPlusKey.of(ibanInput);
 
         assertThat(actualKey)

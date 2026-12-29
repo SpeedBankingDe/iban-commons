@@ -79,15 +79,15 @@ public final class IbanValidator {
      * <p>
      * Delegates to {@link Mod97#INVALID_REMAINDER} for a consistent sentinel across the API.
      */
-    static final int                         INVALID_MOD97            = Mod97.INVALID_REMAINDER;
+    static final int INVALID_MOD97 = Mod97.INVALID_REMAINDER;
 
     /** Sentinel value indicating a normalization or validation error. */
     @SuppressWarnings("EnumOrdinal")
-    private static final int                 INPUT_ILLEGAL_CHARACTERS = -IbanValidationError.ILLEGAL_CHARACTERS.ordinal();
+    private static final int INPUT_ILLEGAL_CHARACTERS = -IbanValidationError.ILLEGAL_CHARACTERS.ordinal();
 
     /** Sentinel value indicating that the input length exceeded the maximum allowed bounds. */
     @SuppressWarnings("EnumOrdinal")
-    private static final int                 INPUT_INCORRECT_LENGTH   = -IbanValidationError.INCORRECT_LENGTH.ordinal();
+    private static final int INPUT_INCORRECT_LENGTH = -IbanValidationError.INCORRECT_LENGTH.ordinal();
 
     /**
      * Internal cache of country-specific validators, indexed by the ordinal
@@ -181,8 +181,8 @@ public final class IbanValidator {
      * @since 1.8.5
      */
     static int normalize(CharSequence input, int inputLen,
-        char[] output,
-        boolean allowSpace, boolean allowLower) {
+            char[] output,
+            boolean allowSpace, boolean allowLower) {
 
         if (!allowSpace && !allowLower) {
             if (inputLen > MAX_IBAN_LENGTH) {
@@ -239,8 +239,8 @@ public final class IbanValidator {
      * @since 1.8.5
      */
     static int normalize(String input, int inputLen,
-        char[] output,
-        boolean allowSpace, boolean allowLower) {
+            char[] output,
+            boolean allowSpace, boolean allowLower) {
 
         if (!allowSpace && !allowLower) {
             if (inputLen > MAX_IBAN_LENGTH) {

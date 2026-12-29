@@ -48,15 +48,15 @@ import java.util.Optional;
  */
 public final class Iban implements Serializable, CharSequence, Comparable<Iban> {
 
-    private static final long         serialVersionUID = 42L;
+    private static final long serialVersionUID = 42L;
 
     /**
      * The raw, normalized IBAN string, created once in the constructor (e.g., "DE91100000000123456789").
      */
-    private final String              ibanStr;
+    private final String ibanStr;
 
     /** Reference to the applicable {@link IbanRegistry} entry holding country metadata and BBAN structure details. */
-    private final IbanRegistry        countryData;
+    private final IbanRegistry countryData;
 
     /**
      * Lazily created cache of the parts returned by the getters, see {@link #parts()}.
@@ -67,7 +67,7 @@ public final class Iban implements Serializable, CharSequence, Comparable<Iban> 
      * safely across threads.
      */
     @SuppressWarnings("java:S3077") // Parts only holds volatile fields, see there
-    private transient volatile Parts  parts;
+    private transient volatile Parts parts;
 
     /**
      * Package-private constructor.
@@ -823,10 +823,10 @@ public final class Iban implements Serializable, CharSequence, Comparable<Iban> 
         private static final long serialVersionUID = 1L;
 
         /** The single supported stream format version. */
-        private static final long STREAM_VERSION   = 1L;
+        private static final long STREAM_VERSION = 1L;
 
         /** The normalized IBAN string carried across the serialization boundary. */
-        private String            value;
+        private String value;
 
         /** No-arg constructor required by Java serialization. */
         Memento() {

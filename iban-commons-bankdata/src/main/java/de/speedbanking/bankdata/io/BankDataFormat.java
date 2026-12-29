@@ -213,7 +213,7 @@ public final class BankDataFormat {
     private static String csvField(String value) {
         String safe = value != null ? value : EMPTY;
         boolean needsQuoting = safe.indexOf(FIELD_SEPARATOR) >= 0 || safe.indexOf(QUOTE) >= 0
-             || safe.indexOf(LINE_FEED) >= 0 || safe.indexOf(CARRIAGE_RETURN) >= 0;
+            || safe.indexOf(LINE_FEED) >= 0 || safe.indexOf(CARRIAGE_RETURN) >= 0;
         if (!needsQuoting) {
             return safe;
         }

@@ -161,7 +161,7 @@ final class RandomBicTest {
     @Test
     void of_sameSeed_producesIdenticalBic8() {
         long seed = 42L;
-        Bic first  = RandomBic.of("DE", new Random(seed));
+        Bic first = RandomBic.of("DE", new Random(seed));
         Bic second = RandomBic.of("DE", new Random(seed));
 
         assertThat(first).hasToString(second.toString());
@@ -171,7 +171,7 @@ final class RandomBicTest {
     @Test
     void ofBic11_sameSeed_producesIdenticalBic11() {
         long seed = 42L;
-        Bic first  = RandomBic.ofBic11("FR", new Random(seed));
+        Bic first = RandomBic.ofBic11("FR", new Random(seed));
         Bic second = RandomBic.ofBic11("FR", new Random(seed));
 
         assertThat(first).hasToString(second.toString());
@@ -181,7 +181,7 @@ final class RandomBicTest {
     @Test
     void of_anyCountryAndSameSeed_producesIdenticalBic8() {
         long seed = 123456L;
-        Bic first  = RandomBic.of(new Random(seed));
+        Bic first = RandomBic.of(new Random(seed));
         Bic second = RandomBic.of(new Random(seed));
 
         assertThat(first).hasToString(second.toString());
@@ -191,7 +191,7 @@ final class RandomBicTest {
     @Test
     void ofBic11_anyCountryAndSameSeed_producesIdenticalBic11() {
         long seed = 789L;
-        Bic first  = RandomBic.ofBic11(new Random(seed));
+        Bic first = RandomBic.ofBic11(new Random(seed));
         Bic second = RandomBic.ofBic11(new Random(seed));
 
         assertThat(first).hasToString(second.toString());
@@ -200,7 +200,7 @@ final class RandomBicTest {
     @DisplayName("Different seeds should produce different BIC-8 values")
     @Test
     void of_differentSeeds_producesDifferentBic8s() {
-        Bic first  = RandomBic.of("DE", new Random(1L));
+        Bic first = RandomBic.of("DE", new Random(1L));
         Bic second = RandomBic.of("DE", new Random(2L));
 
         // Not guaranteed, but statistically certain (bank code alone: 26^4 ≈ 460 k possibilities)
@@ -210,7 +210,7 @@ final class RandomBicTest {
     @DisplayName("Different seeds should produce different BIC-11 values")
     @Test
     void ofBic11_differentSeeds_producesDifferentBic11s() {
-        Bic first  = RandomBic.ofBic11("DE", new Random(1L));
+        Bic first = RandomBic.ofBic11("DE", new Random(1L));
         Bic second = RandomBic.ofBic11("DE", new Random(2L));
 
         assertThat(first.toString()).isNotEqualTo(second.toString());

@@ -265,9 +265,9 @@ public @interface IbanRegistrySource {
             // Step 3: compose the combined attribute predicate (AND vs. OR)
             Predicate<IbanRegistry> attributePredicate;
             if (predicates.isEmpty() || config.filterMode() == FilterMode.ALL) {
-                attributePredicate = predicates.stream().reduce(e -> true,  Predicate::and);
+                attributePredicate = predicates.stream().reduce(e -> true, Predicate::and);
             } else {
-                attributePredicate = predicates.stream().reduce(e -> false,  Predicate::or);
+                attributePredicate = predicates.stream().reduce(e -> false, Predicate::or);
             }
 
             // Step 4: apply all filters
@@ -361,7 +361,7 @@ public @interface IbanRegistrySource {
         static String describe(IbanRegistrySource config) {
             return String.format(
                 "%s[value=%s, exclude=%s, countryType=%s, sepa=%s, currency=%s, "
-                + "minIbanLength=%s, maxIbanLength=%s, filterMode=%s]",
+                    + "minIbanLength=%s, maxIbanLength=%s, filterMode=%s]",
                 IbanRegistrySource.class.getSimpleName(),
                 config.value().length == 0
                     ? "*"

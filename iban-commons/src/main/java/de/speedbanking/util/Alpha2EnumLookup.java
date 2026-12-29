@@ -30,7 +30,7 @@ public final class Alpha2EnumLookup<E extends Enum<E>> {
     /**
      * The required exact length of the character sequence code.
      */
-    private static final int CODE_LEN      = 2;
+    private static final int CODE_LEN = 2;
 
     /**
      * The number of letters in the English alphabet (A-Z), used as the radix
@@ -41,7 +41,7 @@ public final class Alpha2EnumLookup<E extends Enum<E>> {
     /**
      * Internal flat array containing the enum constants mapped by packed index.
      */
-    private final E[]        lookupTable;
+    private final E[] lookupTable;
 
     /**
      * Constructs a new lookup registry for the specified enum class.
@@ -138,4 +138,3 @@ public final class Alpha2EnumLookup<E extends Enum<E>> {
     }
 
 }
-

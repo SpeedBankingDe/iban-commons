@@ -30,7 +30,7 @@ package de.speedbanking.bic;
 final class BicValidationResult {
 
     /** The validated, normalized BIC character sequence; {@code null} on failure. */
-    final CharSequence       bic;
+    final CharSequence bic;
 
     /** The validation error; {@code null} on success. */
     final BicValidationError error;
@@ -39,7 +39,7 @@ final class BicValidationResult {
      * Private constructor: enforce creation through static factory methods.
      */
     private BicValidationResult(CharSequence bic, BicValidationError error) {
-        this.bic   = bic;
+        this.bic = bic;
         this.error = error;
     }
 

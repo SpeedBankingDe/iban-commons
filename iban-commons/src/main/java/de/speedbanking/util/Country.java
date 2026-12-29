@@ -63,6 +63,7 @@ import java.util.Arrays;
  */
 public enum Country {
 
+    // @formatter:off - constants are aligned in columns
     // -------------------------------------------------------------------------
     // A
     // -------------------------------------------------------------------------
@@ -664,6 +665,7 @@ public enum Country {
     ZM("Zambia",                                               "ZMB", Currency.ZMW, Continent.AFRICA),
     /** Zimbabwe */
     ZW("Zimbabwe",                                             "ZWE", Currency.ZWG, Continent.AFRICA);
+    // @formatter:on
 
     /**
      * Dedicated allocation-free registry lookup for {@code Country} constants mapped by their two-letter code.
@@ -671,16 +673,16 @@ public enum Country {
     private static final Alpha2EnumLookup<Country> LOOKUP = new Alpha2EnumLookup<>(Country.class, Country::name);
 
     /** The number of letters in an Alpha-3 code. */
-    private static final int                       ALPHA3_LEN    = 3;
+    private static final int ALPHA3_LEN = 3;
 
     /** The number of letters A-Z, the radix of {@link #packAlpha3}. */
-    private static final int                       ALPHABET_SIZE = 26;
+    private static final int ALPHABET_SIZE = 26;
 
     /** The packed Alpha-3 codes of all constants in ascending order, see {@link #packAlpha3}. */
-    private static final int[]                     ALPHA3_KEYS;
+    private static final int[] ALPHA3_KEYS;
 
     /** The constants in the order of {@link #ALPHA3_KEYS}. */
-    private static final Country[]                 ALPHA3_COUNTRIES;
+    private static final Country[] ALPHA3_COUNTRIES;
 
     static {
         ALPHA3_COUNTRIES = values();
@@ -693,28 +695,28 @@ public enum Country {
     }
 
     /** The English short country name as defined in ISO 3166-1. */
-    private final String                           countryName;
+    private final String countryName;
 
     /** The three-letter ISO 3166-1 Alpha-3 code. */
-    private final String                           alpha3;
+    private final String alpha3;
 
     /**
      * The primary ISO 4217 currency used in this country or territory.
      * <p>
      * {@code null} only for {@link #AQ} (Antarctica), which has no currency in use.
      */
-    private final Currency                         currency;
+    private final Currency currency;
 
     /**
      * The continent of this country or territory.
      */
-    private final Continent                        continent;
+    private final Continent continent;
 
     Country(String countryName, String alpha3, Currency currency, Continent continent) {
         this.countryName = countryName;
-        this.alpha3      = alpha3;
-        this.currency    = currency;
-        this.continent   = continent;
+        this.alpha3 = alpha3;
+        this.currency = currency;
+        this.continent = continent;
     }
 
     /**

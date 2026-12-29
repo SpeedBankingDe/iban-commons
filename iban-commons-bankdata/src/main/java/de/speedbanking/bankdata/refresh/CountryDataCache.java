@@ -92,9 +92,9 @@ public final class CountryDataCache {
     private static final NaiveLogger LOGGER = NaiveLogger.of(CountryDataCache.class);
 
     @SuppressWarnings("java:S1075") // classpath resource path baked into this jar's own packaging, not a configurable network URI
-    private static final String      CLASSPATH_RESOURCE_PREFIX = "/bankdata/";
-    private static final String      CSV_SUFFIX = ".csv";
-    private static final String      BUNDLED_SOURCE_VERSION = "bundled";
+    private static final String CLASSPATH_RESOURCE_PREFIX = "/bankdata/";
+    private static final String CSV_SUFFIX                = ".csv";
+    private static final String BUNDLED_SOURCE_VERSION    = "bundled";
 
     /**
      * Fixed backoff applied after a transient refresh failure (5xx, timeout, connection error, or a
@@ -102,10 +102,10 @@ public final class CountryDataCache {
      * staleness check in {@link #triggerAsyncRefreshIfStale()} naturally suppresses another attempt
      * until this much time has passed, without a separate cooldown field.
      */
-    private static final Duration       TRANSIENT_FAILURE_BACKOFF = Duration.ofHours(6);
+    private static final Duration TRANSIENT_FAILURE_BACKOFF = Duration.ofHours(6);
 
     /** HTTP 429 Too Many Requests: a standard rate-limit signal, not a wrong/moved source URL. */
-    private static final int            HTTP_TOO_MANY_REQUESTS = 429;
+    private static final int HTTP_TOO_MANY_REQUESTS = 429;
 
     private final CountryBankDataLoader      loader;
     private final Downloader                 downloader;

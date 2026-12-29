@@ -54,15 +54,15 @@ import java.time.Duration;
  */
 final class HttpDownloader implements Downloader {
 
-    private static final int    MAX_REDIRECT_HOPS = 1;
+    private static final int MAX_REDIRECT_HOPS = 1;
 
-    private static final String USER_AGENT        =
+    private static final String USER_AGENT =
         "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:155.0) Gecko/20100101 Firefox/155.0";
 
-    private static final String ACCEPT            =
+    private static final String ACCEPT =
         "text/html,application/xhtml+xml,application/xml;q=0.9,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*;q=0.8";
 
-    private static final String ACCEPT_LANGUAGE   = "en-US,en;q=0.9,de;q=0.8";
+    private static final String ACCEPT_LANGUAGE = "en-US,en;q=0.9,de;q=0.8";
 
     @Override
     public byte[] download(URI uri, Duration connectTimeout, Duration readTimeout) throws IOException {

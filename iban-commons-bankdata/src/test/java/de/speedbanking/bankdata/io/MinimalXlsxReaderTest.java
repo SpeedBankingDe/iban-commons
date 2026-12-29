@@ -25,18 +25,18 @@ final class MinimalXlsxReaderTest {
 
     private static final String SHEET_XML_HEADER =
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-        + "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData>";
+            + "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData>";
     private static final String SHEET_XML_FOOTER = "</sheetData></worksheet>";
 
     @Test
     void read_returnsSharedStrings_rawNumericText_andGapFilledColumns() throws Exception {
         String sharedStringsXml =
             "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-            + "<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\">"
-            + "<si><t>Code</t></si>"
-            + "<si><t>Name</t></si>"
-            + "<si><t>Test Bank</t></si>"
-            + "</sst>";
+                + "<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"3\" uniqueCount=\"3\">"
+                + "<si><t>Code</t></si>"
+                + "<si><t>Name</t></si>"
+                + "<si><t>Test Bank</t></si>"
+                + "</sst>";
 
         String sheetXml = SHEET_XML_HEADER
             + "<row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c></row>"
@@ -146,13 +146,13 @@ final class MinimalXlsxReaderTest {
         // walk over the direct <si> children has to skip
         String sharedStringsXml =
             "<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\n"
-            + "  <si>\n"
-            + "    <r><t xml:space=\"preserve\">Test </t></r>\n"
-            + "    <r><rPr><b/></rPr><t>Bank</t></r>\n"
-            + "    <r><rPr><b/></rPr></r>\n"
-            + "    <rPh sb=\"0\" eb=\"4\"><t>phonetic</t></rPh>\n"
-            + "  </si>\n"
-            + "</sst>";
+                + "  <si>\n"
+                + "    <r><t xml:space=\"preserve\">Test </t></r>\n"
+                + "    <r><rPr><b/></rPr><t>Bank</t></r>\n"
+                + "    <r><rPr><b/></rPr></r>\n"
+                + "    <rPh sb=\"0\" eb=\"4\"><t>phonetic</t></rPh>\n"
+                + "  </si>\n"
+                + "</sst>";
 
         String sheetXml = SHEET_XML_HEADER
             + "<row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row>"

@@ -312,7 +312,7 @@ final class CountryDataCacheTest {
         CountryDataCache cache = new CountryDataCache(loader, downloader);
 
         cache.getOrLoadSync(); // establishes initial state before the async refresh runs, avoiding a
-                                // race with loadInitial() clobbering an already-completed refresh
+                              // race with loadInitial() clobbering an already-completed refresh
         cache.triggerAsyncRefreshIfStale();
         Map<String, BankData> refreshed = awaitNonEmpty(cache);
 
@@ -580,7 +580,7 @@ final class CountryDataCacheTest {
     }
 
     private static Map<String, BankData> awaitNonEmpty(CountryDataCache cache)
-        throws InterruptedException, ExecutionException, TimeoutException {
+            throws InterruptedException, ExecutionException, TimeoutException {
         awaitRefresh(cache);
         return cache.getOrLoadSync();
     }
@@ -707,7 +707,7 @@ final class CountryDataCacheTest {
      */
     private static final class SlowFirstCallLoader extends FakeLoader {
 
-        private final AtomicBoolean firstCall = new AtomicBoolean(true);
+        private final AtomicBoolean  firstCall        = new AtomicBoolean(true);
         private final CountDownLatch enteredFirstCall = new CountDownLatch(1);
 
         private SlowFirstCallLoader(String countryCode) {

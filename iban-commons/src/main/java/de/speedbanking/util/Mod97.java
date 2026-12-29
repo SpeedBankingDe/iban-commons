@@ -67,7 +67,7 @@ public final class Mod97 {
     /**
      * The modulus used in the ISO 7064 Mod 97-10 algorithm ({@value}).
      */
-    public static final int  MODULUS           = 97;
+    public static final int MODULUS = 97;
 
     /**
      * The remainder that indicates a valid IBAN under ISO 7064 Mod 97-10 ({@value}).
@@ -75,7 +75,7 @@ public final class Mod97 {
      * A correctly constructed IBAN, when processed by {@link #calculate(CharSequence)},
      * always produces this value.
      */
-    public static final int  VALID_REMAINDER   = 1;
+    public static final int VALID_REMAINDER = 1;
 
     /**
      * Sentinel value returned by {@link #calculate} variants when the input is
@@ -85,13 +85,13 @@ public final class Mod97 {
      * never arise from a legitimate calculation.  Callers should treat it as a
      * hard validation failure without further inspection.
      */
-    public static final int  INVALID_REMAINDER = -1;
+    public static final int INVALID_REMAINDER = -1;
 
     /**
      * The number of characters in the IBAN header (country code + check digits)
      * that are moved to the end during the rearrangement step ({@value}).
      */
-    private static final int HEADER_LENGTH     = 4;
+    private static final int HEADER_LENGTH = 4;
 
     /**
      * Zero-based index of the header's first check digit character ({@value}).
@@ -114,13 +114,13 @@ public final class Mod97 {
      * {@link #VALID_REMAINDER} for its BBAN, which is why this range is checked
      * separately rather than relying on the remainder alone.
      */
-    public static final int  MIN_CHECK_DIGIT_VALUE = 2;
+    public static final int MIN_CHECK_DIGIT_VALUE = 2;
 
     /**
      * Maximum value a genuine IBAN check digit can take ({@value}).
      * @see #MIN_CHECK_DIGIT_VALUE
      */
-    public static final int  MAX_CHECK_DIGIT_VALUE = 98;
+    public static final int MAX_CHECK_DIGIT_VALUE = 98;
 
     /**
      * Upper bound of the unreduced running total in {@link #accumulate(long, char)}.

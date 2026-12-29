@@ -71,7 +71,7 @@ final class BicAssertionsTest {
     @DisplayName("Should verify BIC-8 / BIC-11 type and length")
     @Test
     void typeAssertions_bic8AndBic11_verifyKind() {
-        Bic bic8  = Bic.of(VALID_BIC8_MARKDEFF);
+        Bic bic8 = Bic.of(VALID_BIC8_MARKDEFF);
         Bic bic11 = Bic.of(VALID_BIC11_MARKDEFF500);
 
         assertThat(bic8)
@@ -401,7 +401,7 @@ final class BicAssertionsTest {
     @DisplayName("Should handle branch code presence and absence with failure message")
     @Test
     void branchCodeAssertions_presenceAndAbsence_areHandled() {
-        Bic bic8  = Bic.of(VALID_BIC8_MARKDEFF);
+        Bic bic8 = Bic.of(VALID_BIC8_MARKDEFF);
         Bic bic11 = Bic.of("MARKDEFFXXX");
 
         assertThat(bic8).hasNoBranchCode();
@@ -442,4 +442,3 @@ final class BicAssertionsTest {
     }
 
 }
-

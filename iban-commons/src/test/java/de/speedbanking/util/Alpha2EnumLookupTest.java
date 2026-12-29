@@ -97,16 +97,14 @@ final class Alpha2EnumLookupTest {
     @DisplayName("should throw IllegalArgumentException when code length is invalid during initialization")
     @Test
     void shouldThrowExceptionForInvalidLength() {
-        assertThrows(IllegalArgumentException.class, () ->
-            new Alpha2EnumLookup<>(BadLengthEnum.class, BadLengthEnum::getCode)
+        assertThrows(IllegalArgumentException.class, () -> new Alpha2EnumLookup<>(BadLengthEnum.class, BadLengthEnum::getCode)
         );
     }
 
     @DisplayName("should throw IllegalArgumentException when code contains non-uppercase letters during initialization")
     @Test
     void shouldThrowExceptionForInvalidCasing() {
-        assertThrows(IllegalArgumentException.class, () ->
-            new Alpha2EnumLookup<>(BadCaseEnum.class, BadCaseEnum::getCode)
+        assertThrows(IllegalArgumentException.class, () -> new Alpha2EnumLookup<>(BadCaseEnum.class, BadCaseEnum::getCode)
         );
     }
 

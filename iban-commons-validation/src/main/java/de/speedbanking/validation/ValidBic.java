@@ -46,7 +46,7 @@ import java.lang.annotation.Target;
  */
 @Documented
 @Constraint(validatedBy = BicConstraintValidator.class)
-@Target({ FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE })
+@Target({FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE})
 @Retention(RUNTIME)
 @Repeatable(ValidBic.List.class)
 public @interface ValidBic {
@@ -67,7 +67,7 @@ public @interface ValidBic {
      * Defines several {@link ValidBic} constraints on the same element.
      */
     @Documented
-    @Target({ FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE })
+    @Target({FIELD, METHOD, PARAMETER, ANNOTATION_TYPE, TYPE_USE})
     @Retention(RUNTIME)
     @interface List {
         /**

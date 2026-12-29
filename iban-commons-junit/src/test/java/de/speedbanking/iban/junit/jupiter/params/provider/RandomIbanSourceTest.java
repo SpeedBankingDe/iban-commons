@@ -27,7 +27,7 @@ final class RandomIbanSourceTest {
     @RandomIbanSource(count = 5, value = {IbanRegistry.DE})
     void provideArguments_count_generatesRequestedNumberOfIbans(String iban) {
         assertThat(iban).startsWith("DE")
-                        .hasSizeBetween(15, 34);
+            .hasSizeBetween(15, 34);
     }
 
     @Test
@@ -93,7 +93,7 @@ final class RandomIbanSourceTest {
         RandomIbanSource mockAnnotation = createAnnotation(
             null, 10, 0,
             new IbanRegistry[] {IbanRegistry.AT, IbanRegistry.DE},
-            new IbanRegistry[]{IbanRegistry.DE},
+            new IbanRegistry[] {IbanRegistry.DE},
             RandomIbanSource.Sepa.ANY);
         provider.accept(mockAnnotation);
 
@@ -146,7 +146,7 @@ final class RandomIbanSourceTest {
     void validateAndBuild_sepaYes_filtersBySepa() {
         // LC (Saint Lucia) is non-SEPA, DE is SEPA
         RandomIbanSource mockAnnotation = createAnnotation(
-            new IbanRegistry[]{IbanRegistry.DE, IbanRegistry.LC}, 10, 0,
+            new IbanRegistry[] {IbanRegistry.DE, IbanRegistry.LC}, 10, 0,
             null, null, RandomIbanSource.Sepa.YES);
         provider.accept(mockAnnotation);
 
@@ -162,7 +162,7 @@ final class RandomIbanSourceTest {
     @Test
     void validateAndBuild_sepaNo_filtersByNonSepa() {
         RandomIbanSource mockAnnotation = createAnnotation(
-            new IbanRegistry[]{IbanRegistry.DE, IbanRegistry.LC}, 10, 0,
+            new IbanRegistry[] {IbanRegistry.DE, IbanRegistry.LC}, 10, 0,
             null, null, RandomIbanSource.Sepa.NO);
         provider.accept(mockAnnotation);
 
@@ -198,8 +198,8 @@ final class RandomIbanSourceTest {
      */
     @SuppressWarnings("BadAnnotationImplementation")
     private RandomIbanSource createAnnotation(IbanRegistry[] value, int count, int invalidPercentage,
-                                              IbanRegistry[] includeCountries, IbanRegistry[] excludeCountries,
-                                              RandomIbanSource.Sepa sepa) {
+            IbanRegistry[] includeCountries, IbanRegistry[] excludeCountries,
+            RandomIbanSource.Sepa sepa) {
         return new RandomIbanSource() {
             @Override
             public Class<? extends java.lang.annotation.Annotation> annotationType() {
@@ -239,4 +239,3 @@ final class RandomIbanSourceTest {
     }
 
 }
-

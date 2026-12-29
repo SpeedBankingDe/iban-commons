@@ -77,18 +77,18 @@ public class IbanBuilder<B extends IbanBuilder<B>> {
      * each with fresh random content. Only a random BBAN can succeed on a later attempt, and
      * one fails with a probability of 1/11 at most, so this bound is never reached by chance.
      */
-    private static final int   MAX_BUILD_ATTEMPTS = 32;
+    private static final int MAX_BUILD_ATTEMPTS = 32;
 
     /** The registry entry defining this builder's country structure, never {@code null}. */
     private final IbanRegistry countryData;
 
     /** Lazily initialized or explicitly injected random instance. */
-    private Random             random;
+    private Random random;
 
     /** The bank code set via {@link #bankCode(String)}, or {@code null} for random generation. */
-    private String             bankCode;
+    private String bankCode;
     /** The account number set via {@link #accountNumber(String)}, or {@code null} for random generation. */
-    private String             accountNumber;
+    private String accountNumber;
 
     /**
      * Package-private constructor to enforce instantiation via {@link IbanRegistry#builder()}.
@@ -482,6 +482,7 @@ public class IbanBuilder<B extends IbanBuilder<B>> {
         appendToString(sb);
         return sb.append(']').toString();
     }
+
     /**
      * Appends state attributes of this builder to the provided {@link StringBuilder}.
      * <p>
@@ -682,10 +683,10 @@ public class IbanBuilder<B extends IbanBuilder<B>> {
         @Override
         protected StringBuilder appendToString(StringBuilder sb) {
             return super.appendToString(sb)
-                        .append(", ")
-                        .append(BRANCH_CODE.getLabel())
-                        .append('=')
-                        .append(branchCode);
+                .append(", ")
+                .append(BRANCH_CODE.getLabel())
+                .append('=')
+                .append(branchCode);
         }
     }
 
@@ -746,7 +747,7 @@ public class IbanBuilder<B extends IbanBuilder<B>> {
         @Override
         protected StringBuilder appendToString(StringBuilder sb) {
             return super.appendToString(sb)
-                        .append(", ").append(ibanComponent.getType().getLabel()).append('=').append(customValue);
+                .append(", ").append(ibanComponent.getType().getLabel()).append('=').append(customValue);
         }
     }
 
@@ -792,9 +793,9 @@ public class IbanBuilder<B extends IbanBuilder<B>> {
         protected StringBuilder appendToString(StringBuilder sb) {
             super.appendToString(sb);
             return sb.append(", ")
-                     .append(BRANCH_CODE.getLabel())
-                     .append('=')
-                     .append(branchCode);
+                .append(BRANCH_CODE.getLabel())
+                .append('=')
+                .append(branchCode);
         }
     }
 

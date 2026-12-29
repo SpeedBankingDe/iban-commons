@@ -520,11 +520,11 @@ final class BicTest {
     @DisplayName("Serialization round-trip should preserve BIC-8 / BIC-11 distinction")
     @Test
     void serialization_bic8AndBic11_preservesFormat() throws IOException, ClassNotFoundException {
-        Bic originalBic8  = Bic.of("MARKDEFF");
+        Bic originalBic8 = Bic.of("MARKDEFF");
         Bic originalBic11 = Bic.of("MARKDEFFXXX");
         Bic bic = originalBic8;
 
-        Bic restoredBic8  = TestUtil.deserialize(TestUtil.serialize(bic));
+        Bic restoredBic8 = TestUtil.deserialize(TestUtil.serialize(bic));
         Bic bic1 = originalBic11;
         Bic restoredBic11 = TestUtil.deserialize(TestUtil.serialize(bic1));
 

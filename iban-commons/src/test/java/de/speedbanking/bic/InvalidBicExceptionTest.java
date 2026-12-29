@@ -153,7 +153,7 @@ final class InvalidBicExceptionTest {
     void equals_differentInput_returnsFalse() {
         BicValidationError reason = BicValidationError.EMPTY;
 
-        InvalidBicException withInput    = InvalidBicException.of(reason, "DEUTDEDB");
+        InvalidBicException withInput = InvalidBicException.of(reason, "DEUTDEDB");
         InvalidBicException withoutInput = InvalidBicException.of(reason);
 
         assertThat(withInput).isNotEqualTo(withoutInput);

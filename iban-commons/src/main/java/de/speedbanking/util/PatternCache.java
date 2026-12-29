@@ -40,9 +40,9 @@ import java.util.regex.PatternSyntaxException;
  */
 public final class PatternCache {
 
-    private static final int                       NO_FLAG          = 0x0;
+    private static final int NO_FLAG = 0x0;
 
-    private static final PatternCache              DEFAULT_INSTANCE = new PatternCache();
+    private static final PatternCache DEFAULT_INSTANCE = new PatternCache();
 
     private final ConcurrentMap<CacheKey, Pattern> cache;
 

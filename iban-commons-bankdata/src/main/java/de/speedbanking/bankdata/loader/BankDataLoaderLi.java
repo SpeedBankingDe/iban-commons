@@ -31,7 +31,7 @@ public final class BankDataLoaderLi extends AbstractBankDataLoaderSix {
     /** Default remote source URI: the same SIX Bank Master v3 CSV as {@link BankDataLoaderCh}. */
     public static final URI DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("LI");
 
-    static final String     COUNTRY_CODE       = "LI";
+    static final String COUNTRY_CODE = "LI";
 
     /**
      * Creates a loader for the default remote source {@link #DEFAULT_SOURCE_URI}.

@@ -32,11 +32,11 @@ import java.util.Locale;
 final class IbanValidatorTest {
 
     // A valid German IBAN for positive tests
-    private static final String VALID_RAW_DE        = "DE91 1000 0000 0123 4567 89";
-    private static final String VALID_NORM_DE       = "DE91100000000123456789";
+    private static final String VALID_RAW_DE  = "DE91 1000 0000 0123 4567 89";
+    private static final String VALID_NORM_DE = "DE91100000000123456789";
 
     // A valid Luxembourgish IBAN (20 chars, contains letters in BBAN)
-    private static final String VALID_NORM_LU       = "LU280019400644750000";
+    private static final String VALID_NORM_LU = "LU280019400644750000";
 
     // An invalid IBAN with a wrong checksum (Mod 97)
     private static final String INVALID_CHECKSUM_DE = "DE90100000000123456789"; // DE91 -> DE90
@@ -340,7 +340,7 @@ final class IbanValidatorTest {
 
         assertThat(isValid)
             .withFailMessage("Validation failed for IBAN: %s (expected: %s, actual: %s)",
-                             ibanString, expectedValidity, isValid)
+                ibanString, expectedValidity, isValid)
             .isEqualTo(expectedValidity);
     }
 

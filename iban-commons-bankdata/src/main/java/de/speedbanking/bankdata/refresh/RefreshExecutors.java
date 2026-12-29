@@ -39,10 +39,10 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class RefreshExecutors {
 
-    private static final int             MIN_POOL_SIZE = 2;
-    private static final int             MAX_POOL_SIZE = 8;
+    private static final int MIN_POOL_SIZE = 2;
+    private static final int MAX_POOL_SIZE = 8;
 
-    private static final ExecutorService INSTANCE      = Executors.newFixedThreadPool(poolSize(), new NamedDaemonThreadFactory());
+    private static final ExecutorService INSTANCE = Executors.newFixedThreadPool(poolSize(), new NamedDaemonThreadFactory());
 
     private static int poolSize() {
         int countryCount = BankDataRegistry.getSupportedCountryCodes().size();
@@ -69,7 +69,7 @@ public final class RefreshExecutors {
 
         private static final String THREAD_NAME_PREFIX = "bankdata-refresh-";
 
-        private final AtomicInteger threadCount        = new AtomicInteger();
+        private final AtomicInteger threadCount = new AtomicInteger();
 
         @Override
         public Thread newThread(Runnable runnable) {

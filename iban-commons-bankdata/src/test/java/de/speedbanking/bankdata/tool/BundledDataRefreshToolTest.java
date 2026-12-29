@@ -52,8 +52,8 @@ final class BundledDataRefreshToolTest {
 
         String usage = buffer.toString(StandardCharsets.UTF_8.name());
         assertThat(usage).contains("Usage: BundledDataRefreshTool")
-                          .contains("exec:java@refresh-bundled-bankdata")
-                          .contains("DE");
+            .contains("exec:java@refresh-bundled-bankdata")
+            .contains("DE");
     }
 
     @Test

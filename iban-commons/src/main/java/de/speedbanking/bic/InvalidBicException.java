@@ -94,4 +94,3 @@ public class InvalidBicException extends InvalidBaseException {
     }
 
 }
-

@@ -46,10 +46,10 @@ final class IbanValidationResult {
     }
 
     /** The normalized IBAN string; {@code null} on failure. */
-    final CharSequence        normIban;
+    final CharSequence normIban;
 
     /** The country metadata; {@code null} on failure if country unknown. */
-    final IbanRegistry        countryData;
+    final IbanRegistry countryData;
 
     /** The validation error; {@code null} on success. */
     final IbanValidationError error;
@@ -63,9 +63,9 @@ final class IbanValidationResult {
      * @param error       the validation error, or {@code null} if valid
      */
     private IbanValidationResult(CharSequence normIban, IbanRegistry countryData, IbanValidationError error) {
-        this.normIban    = normIban;
+        this.normIban = normIban;
         this.countryData = countryData;
-        this.error       = error;
+        this.error = error;
     }
 
     /**

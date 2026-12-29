@@ -306,7 +306,7 @@ final class CountryTest {
 
         // non-Eurozone European countries must NOT be in the EUR set
         for (String nonEurCode : Arrays.asList("GB", "CH", "DK", "NO", "SE", "IS", "PL",
-                                               "CZ", "HU", "RO", "BG", "LI")) {
+            "CZ", "HU", "RO", "BG", "LI")) {
             assertThat(eurCodes)
                 .as("'%s' must not be in the EUR zone", nonEurCode)
                 .doesNotContain(nonEurCode);
@@ -562,7 +562,7 @@ final class CountryTest {
     @ValueSource(strings = {
         "AA", "ZZ", "QQ", "CS", "AN", // unassigned / deleted
         "jp", "ir",                   // wrong case
-        "C",  "CUB",                  // wrong length
+        "C", "CUB",                  // wrong length
         "D1"                          // non-alphabetic
     })
     void isAssigned_invalidOrUnassigned_returnsFalse(String code) {

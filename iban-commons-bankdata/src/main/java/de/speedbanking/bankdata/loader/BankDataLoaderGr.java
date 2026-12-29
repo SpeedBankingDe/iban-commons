@@ -32,9 +32,9 @@ import java.util.regex.Pattern;
 public final class BankDataLoaderGr extends AbstractBankDataLoaderEcb {
 
     /** Default remote source URI: the ECB's list-of-financial-institutions landing page. */
-    public static final URI      DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("GR");
+    public static final URI DEFAULT_SOURCE_URI = BankDataLoaderDefaults.sourceUri("GR");
 
-    private static final Pattern RIAD_SUFFIX        = Pattern.compile("(\\d{3})N?");
+    private static final Pattern RIAD_SUFFIX = Pattern.compile("(\\d{3})N?");
 
     /**
      * Creates a loader for the default remote source {@link #DEFAULT_SOURCE_URI}.

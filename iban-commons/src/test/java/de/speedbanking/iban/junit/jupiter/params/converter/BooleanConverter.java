@@ -18,8 +18,7 @@ import java.util.Set;
  */
 public class BooleanConverter implements ArgumentConverter {
 
-    private static final Set<String> POSITIVE_VALUES
-        = unmodifiableSet(new LinkedHashSet<>(Arrays.asList("x", "ja", "true", "1")));
+    private static final Set<String> POSITIVE_VALUES = unmodifiableSet(new LinkedHashSet<>(Arrays.asList("x", "ja", "true", "1")));
 
     /**
      * Converts the source object to a boolean.

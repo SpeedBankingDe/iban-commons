@@ -57,9 +57,9 @@ public final class IbanConfig {
     /**
      * Default configuration with all options <strong>disabled</strong>.
      */
-    public static final IbanConfig              DEFAULT = new IbanConfig(new Builder());
+    public static final IbanConfig DEFAULT = new IbanConfig(new Builder());
 
-    private static final AtomicReference<State> STATE   = new AtomicReference<>(new State(DEFAULT, false));
+    private static final AtomicReference<State> STATE = new AtomicReference<>(new State(DEFAULT, false));
 
     /**
      * Fast-path cache: populated the first time the configuration is frozen.
@@ -73,11 +73,11 @@ public final class IbanConfig {
      * immutable {@link IbanConfig} instance. Concurrent writes are safe because
      * the value is always the same immutable object (idempotent assignment).
      */
-    private static volatile IbanConfig          activeConfig;
+    private static volatile IbanConfig activeConfig;
 
-    private final boolean                       validateNcd;
-    private final boolean                       allowSpace;
-    private final boolean                       allowLowercase;
+    private final boolean validateNcd;
+    private final boolean allowSpace;
+    private final boolean allowLowercase;
 
     /**
      * Creates a configuration from the given builder. Package-private so that
@@ -86,8 +86,8 @@ public final class IbanConfig {
      * @param builder the builder holding the settings
      */
     IbanConfig(Builder builder) {
-        this.validateNcd    = builder.validateNcd;
-        this.allowSpace     = builder.allowSpace;
+        this.validateNcd = builder.validateNcd;
+        this.allowSpace = builder.allowSpace;
         this.allowLowercase = builder.allowLowercase;
     }
 
@@ -206,8 +206,8 @@ public final class IbanConfig {
         // cache. Safe without further synchronization: the assigned value is always
         // the same immutable object, so concurrent writes are idempotent.
         cfg = STATE.updateAndGet(current -> current.frozen
-                ? current
-                : new State(current.config, true)).config;
+            ? current
+            : new State(current.config, true)).config;
         activeConfig = cfg;
         return cfg;
     }
@@ -240,11 +240,11 @@ public final class IbanConfig {
     @Override
     public String toString() {
         return getClass().getSimpleName()
-               + '['
-               + "validateNcd="    + validateNcd + ", "
-               + "allowSpace="     + allowSpace + ", "
-               + "allowLowercase=" + allowLowercase
-               + ']';
+            + '['
+            + "validateNcd=" + validateNcd + ", "
+            + "allowSpace=" + allowSpace + ", "
+            + "allowLowercase=" + allowLowercase
+            + ']';
     }
 
     /**
@@ -337,4 +337,3 @@ public final class IbanConfig {
     }
 
 }
-

@@ -167,9 +167,9 @@ final class IbanTest {
         "DE91100000000123456780        | INVALID_CHECKSUM         | DE      | IBAN violates ISO 7064 Mod 97-10 checksum check"
     })
     void of_invalidIban_throwsException(String ibanInput,
-                                                   IbanValidationError expectedValidationError,
-                                                   String expectedCountry,
-                                                   String expectedMessage) {
+            IbanValidationError expectedValidationError,
+            String expectedCountry,
+            String expectedMessage) {
         InvalidIbanException ibanException = assertThatInvalidIbanException()
             .isThrownBy(() -> Iban.ofNormalized(ibanInput))
             .withNoCause()
@@ -196,8 +196,7 @@ final class IbanTest {
 
         assertThat(Iban.isValid(ibanInput)).isFalse();
 
-        Optional.ofNullable(ibanInput).ifPresent(input ->
-            assertThat(IbanValidator.isMod97Valid(input)).isFalse());
+        Optional.ofNullable(ibanInput).ifPresent(input -> assertThat(IbanValidator.isMod97Valid(input)).isFalse());
 
         assertThat(Iban.tryParse(ibanInput)).isEmpty();
     }
@@ -879,7 +878,7 @@ final class IbanTest {
         // Replace the Memento class descriptor with the Iban class descriptor in the stream
         // to simulate a crafted stream that bypasses writeReplace.
         String mementoClassName = Iban.Memento.class.getName(); // "de.speedbanking.iban.Iban$Memento"
-        String ibanClassName    = Iban.class.getName();
+        String ibanClassName = Iban.class.getName();
         byte[] stream = mementoBytes;
         String oldName = mementoClassName;
         String newName = ibanClassName;         // "de.speedbanking.iban.Iban"
@@ -1165,4 +1164,3 @@ final class IbanTest {
     }
 
 }
-
