@@ -475,6 +475,14 @@
                             <exclude>**/IbanRegistry.java</exclude>
                         </excludes>
                     </configuration>
+                    <executions>
+                        <execution>
+                            <id>formatter-validate</id>
+                            <goals>
+                                <goal>validate</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
 
                 <plugin>
@@ -784,6 +792,11 @@
             </plugin>
 
             <plugin>
+                <groupId>net.revelc.code.formatter</groupId>
+                <artifactId>formatter-maven-plugin</artifactId>
+            </plugin>
+
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
             </plugin>
@@ -932,6 +945,7 @@
             <properties>
                 <!-- skip compiling the tests, not just running them -->
                 <maven.test.skip>true</maven.test.skip>
+                <formatter.skip>true</formatter.skip>
                 <checkstyle.skip>true</checkstyle.skip>
                 <pmd.skip>true</pmd.skip>
                 <license.skip>true</license.skip>

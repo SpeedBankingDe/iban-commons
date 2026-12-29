@@ -40,13 +40,13 @@ mvn -pl iban-commons-bankdata -am
 mvn -Dtest.jdk=8
 ```
 
-`mvn` runs the default goal `clean verify`. It compiles with [Error Prone](https://errorprone.info/), runs [Checkstyle](https://checkstyle.sourceforge.io/), [PMD](https://pmd.github.io/), the tests and the [Maven Enforcer](https://maven.apache.org/enforcer/maven-enforcer-plugin/) rules, and fails on any violation. There is no separate lint step. New files need the Apache license header, which `mvn license:format` adds. Mutation tests with [PITest](https://pitest.org/) are optional: `mvn test-compile org.pitest:pitest-maven:mutationCoverage`.
+`mvn` runs the default goal `clean verify`. It compiles with [Error Prone](https://errorprone.info/), runs [Checkstyle](https://checkstyle.sourceforge.io/), [PMD](https://pmd.github.io/), the tests and the [Maven Enforcer](https://maven.apache.org/enforcer/maven-enforcer-plugin/) rules, and fails on any violation. There is no separate lint step. The build also checks the source layout against `build/eclipse-formatter.xml`; if it complains, run `mvn formatter:format`. New files need the Apache license header, which `mvn license:format` adds. Mutation tests with [PITest](https://pitest.org/) are optional: `mvn test-compile org.pitest:pitest-maven:mutationCoverage`.
 
 CI runs the tests on Java 8, 21 and 25, on Ubuntu and Windows.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset=".github/icons/code-dark.svg"><img src=".github/icons/code.svg" height="20" alt=""></picture> Coding Guidelines
 
-The best guide is the surrounding code, and the `.editorconfig` takes care of formatting in most IDEs. Beyond what Checkstyle and PMD enforce, a few things are worth knowing:
+The best guide is the surrounding code, and the `.editorconfig` gives most IDEs the basic settings. `mvn formatter:format` takes care of the rest of the Java layout, Eclipse can also import the profile `build/eclipse-formatter.xml` directly. Beyond what Checkstyle and PMD enforce, a few things are worth knowing:
 
 - The core module has no runtime dependencies, and it should stay that way. Please discuss any new dependency first, also in the optional modules.
 - Code must run on Java 8. The core module must also run on Android (API 24+), which the build checks.
