@@ -125,11 +125,11 @@
 
         <deploy.snapshot.url>https://central.sonatype.com/repository/maven-snapshots/</deploy.snapshot.url>
 
-        <dep.checkstyle.version>14.5.0</dep.checkstyle.version>
+        <dep.checkstyle.version>14.6.0</dep.checkstyle.version>
         <!-- Path relative to each sub-module; both modules share the same ruleset location -->
         <check.checkstyle.ruleset>${project.rootDirectory}/build/checkstyle-rules.xml</check.checkstyle.ruleset>
 
-        <dep.pmd.version>7.30.0</dep.pmd.version>
+        <dep.pmd.version>7.31.0</dep.pmd.version>
         <check.pmd.ruleset>${project.rootDirectory}/build/pmd-rules.xml</check.pmd.ruleset>
         <check.formatter.config>${project.rootDirectory}/build/eclipse-formatter.xml</check.formatter.config>
 
@@ -140,7 +140,7 @@
         <dep.plugin.compiler.version>3.16.0</dep.plugin.compiler.version>
         <dep.plugin.cyclonedx.version>2.9.3</dep.plugin.cyclonedx.version>
         <dep.plugin.dependency.version>3.11.0</dep.plugin.dependency.version>
-        <dep.plugin.enforcer.version>3.7.0</dep.plugin.enforcer.version>
+        <dep.plugin.enforcer.version>3.8.0</dep.plugin.enforcer.version>
         <dep.plugin.figlet.version>1.2.0</dep.plugin.figlet.version>
         <dep.plugin.resources.version>3.5.0</dep.plugin.resources.version>
         <dep.plugin.error-prone.version>2.54.0</dep.plugin.error-prone.version>
@@ -160,7 +160,7 @@
         <dep.plugin.surefire.version>3.7.0</dep.plugin.surefire.version>
         <dep.plugin.versions.version>2.26.0</dep.plugin.versions.version>
 
-        <dep.gummy-bears.version>0.16.0</dep.gummy-bears.version>
+        <dep.gummy-bears.version>0.18.1</dep.gummy-bears.version>
 
         <surefireArgLine /> <!-- placeholder; overridden by jacoco-prepare-agent -->
     </properties>
